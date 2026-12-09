@@ -24,6 +24,86 @@ body,button,input,select,summary,details,small{font-family:var(--sans)}
 .current-temp{font-size:43px;letter-spacing:-1px;font-weight:500}.current-condition{font-size:16px;letter-spacing:1px}.current-date{font-family:var(--story);font-size:12px;letter-spacing:1px}.current-time{font-family:var(--sans);font-size:10px;letter-spacing:.2px}.modal-head h2{font-size:23px;font-weight:400;letter-spacing:1px}.hour-weather strong{font-size:15px}.hour-time{font-size:12px;letter-spacing:.3px}.hour-temp{font-size:22px;font-weight:500}.model-details,.consensus,.method{font-family:var(--sans);font-size:10px}.trust-badge{font-family:var(--sans)!important}.trust-explain{font-family:var(--sans)}
 @media(min-width:650px){.current-temp{font-size:51px}.day-tab .date{font-size:15px}.day-tab .temp{font-size:16px}.summary-item strong{font-size:24px}.summary-heading strong{font-size:24px}}
 @media(max-width:420px){.day-tab{min-width:61px;padding-left:5px;padding-right:5px}.day-tab .date{font-size:11px;letter-spacing:.5px}.day-tab .temp{font-size:12px}.day-tab .weekday{font-size:14px}.summary-heading strong{font-size:19px;letter-spacing:1px}.summary-item strong{font-size:17px}.summary-item{font-size:12px;letter-spacing:0}.summary-bottom{font-size:10px}.summary-heading>span{font-size:11px}.section-top h2{font-size:19px}.terrain-button{font-size:11px}.wordmark{font-size:19px}.current-temp{font-size:39px}}
+/* The scroll unfolds sideways; the journal itself can still scroll on short screens. */
+#scrollPanel{width:min(100%,620px);max-height:calc(100svh - max(24px,env(safe-area-inset-top)) - max(24px,env(safe-area-inset-bottom)));overflow:hidden}
+.scroll-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a18454 transparent}
+.hour-section{padding:8px 0 0}
+.hour-section-head,.trend-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hour-section-head{padding:0 18px}
+.hour-section-head h3,.trend-head h3{margin:0;font-family:var(--story,serif);font-size:16px;font-weight:400;color:#4e3725}
+.slot-navigation{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.slot-navigation button{width:38px;height:40px;color:#5e4329;background:#fff5;border:1px solid #9d7b4c70;border-radius:4px;font:24px/1 Georgia}
+.slot-navigation button:disabled{cursor:default;opacity:.32}
+.slot-position{min-width:43px;text-align:center;color:#644b31;font:11px var(--sans,system-ui);font-variant-numeric:tabular-nums}
+#hourList{--slot-width:clamp(206px,68%,242px);--slot-gap:9px;position:relative;display:flex;align-items:flex-start;gap:var(--slot-gap);padding:4px 18px 9px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:thin;scrollbar-color:#a18454 transparent;overscroll-behavior-x:contain;overscroll-behavior-y:auto}
+#hourList::after{content:"";flex:0 0 max(0px,calc(100% - var(--slot-width) - var(--slot-gap)))}
+#hourList .hour-row{display:block;flex:0 0 var(--slot-width);min-width:0;scroll-snap-align:start;padding:10px 11px 8px;border:1px solid #a785525e;border-radius:5px;background:#fff4}
+#hourList .hour-row.selected{border-color:#956438a0;background:#9e754416}
+.hour-card-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;margin-bottom:5px;border-bottom:1px solid #a785524a;gap:6px}
+.hour-card-head .hour-time small{display:inline;margin-left:4px;white-space:nowrap}
+#hourList .hour-weather{align-items:flex-start}
+#hourList .hour-weather svg{margin-top:3px}
+#hourList .hour-weather small{font-size:10px;line-height:1.65;color:#705437}
+#hourList .hour-detail-action{font-size:11px;min-height:33px;color:#654629}
+#hourList .model-details{font-size:10px;color:#6b4e32}
+.weather-trend{margin:10px 18px 12px;padding:10px 12px 8px;border:1px solid #a7855266;border-radius:5px;background:#f9edcd66}
+.trend-title{display:flex;align-items:center;gap:6px}
+.trend-title svg{width:17px;height:17px;color:#846037;flex:none}
+.trend-modes{display:flex;align-items:center;gap:3px;border:1px solid #a7855266;border-radius:5px;background:#a7855215;padding:2px;flex-shrink:0}
+.trend-modes button{border:0;border-radius:3px;background:none;color:#61452b;font:11px var(--sans,system-ui);min-height:33px;padding:0 9px;white-space:nowrap}
+.trend-modes button[aria-pressed=true]{background:#6d5034;color:#fff1cf}
+.trend-mode-note{margin:7px 0 2px;color:#715437;font:10px/1.5 var(--sans,system-ui)}
+.trend-graph{display:block;width:100%;height:auto;max-height:204px;overflow:visible;font:11px var(--sans,system-ui);color:#735638}
+.trend-graph .grid-line{stroke:#8a6a40;stroke-opacity:.27;stroke-dasharray:3 4}
+.trend-graph .selection-band{fill:#987547;fill-opacity:.14}
+.trend-graph .curve{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.trend-graph circle{fill:#f6e7c2;stroke:currentColor;stroke-width:1.6}
+.trend-graph circle.active-point{fill:currentColor;stroke:#fbebc4;stroke-width:1.6}
+.trend-graph text{fill:currentColor}
+.trend-graph .hit-slot{fill:transparent;cursor:pointer}
+.trend-rain{color:#265e83}
+.trend-wind{color:#795218}
+.trend-reading{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;border-top:1px solid #aa8b5b55;padding-top:6px;color:#60452d;font:11px/1.6 var(--sans,system-ui);font-variant-numeric:tabular-nums}
+.trend-value{font-weight:600;white-space:nowrap}
+.trend-value::before{content:"";display:inline-block;width:9px;height:2px;vertical-align:middle;margin-right:4px;background:currentColor}
+.trend-empty{font:11px var(--sans,system-ui);color:#735638}
+#scrollPanel .modal-end{padding:9px 18px}
+#scrollPanel :focus-visible{outline:2px solid #78552d;outline-offset:1px}
+@media(max-width:430px){
+ .modal-head{padding:12px 15px 9px}
+ .modal-head h2{font-size:20px}
+ .hour-section-head{padding-inline:12px}
+ #hourList{padding-inline:12px;scroll-padding-inline:12px}
+ .weather-trend{margin-inline:12px;padding-inline:8px}
+ .trend-modes button{padding-inline:6px}
+ #scrollPanel .modal-end{padding-inline:12px}
+}
+
+/* Forecast typography: the same UI family for labels, controls and data. */
+.terrain-button,.control-caption,.current-condition,.current-date,
+.day-tab .date,.day-tab .weekday,.day-tab .miniweather,.day-tab .temp,
+.summary-item,.summary-item strong,.summary-heading>span,.summary-bottom,
+.hour-weather strong,.hour-time,.hour-temp{font-family:var(--sans)!important}
+.scroll-body,.scroll-body button,.scroll-body small,.scroll-body summary,
+.scroll-body details,.hour-section-head h3,.trend-head h3,
+.trend-graph,.trend-reading,.trend-mode-note,.trend-empty,
+.slot-position,.trend-modes button{font-family:var(--sans)}
+.current-condition,.day-tab .miniweather,.hour-weather strong{font-weight:500;letter-spacing:.25px}
+.day-tab .weekday{font-size:13px;letter-spacing:.5px}
+.day-tab .date,.day-tab .temp,.summary-item strong,
+.hour-time,.hour-temp,.slot-position,.trend-graph,.trend-reading{font-variant-numeric:tabular-nums}
+.summary-item strong,.hour-temp{font-weight:600}
+.hour-section-head h3,.trend-head h3{font-size:15px;line-height:1.45;font-weight:600;letter-spacing:.2px}
+.trend-modes button,.trend-reading{font-size:12px}
+.trend-mode-note,.trend-empty{font-size:11px}
+.trend-modes button[aria-pressed=true]{font-weight:600}
+.trend-graph{font-size:11px}
+@media(max-width:380px){
+ .trend-head{gap:5px}
+ .trend-title{gap:4px}
+ .trend-title svg{width:15px;height:15px}
+ .trend-modes button{padding-inline:5px;font-size:11px}
+}
 </style>
 <!-- Embedded subset fonts. Derived display names: Weather Chronicle / Weather Numerals.
 Sources: https://github.com/lxgw/LxgwWenKai and https://github.com/google/fonts/tree/main/ofl/cinzel
@@ -219,9 +299,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
 </head><body><main class="app" id="app"><header><div class="wordmark"><span class="sigil">✧</span><span>风语沙盘<small>THE WEATHER ATELIER</small></span></div><div class="header-right">观天术士的手札<br>山河之间，风雨有信</div></header>
 <section class="entry texture" id="entry"><div class="entry-inner"><p class="eyebrow">A LITTLE MAGIC, A CLEARER SKY</p><h1>借一卷风，预知天色</h1><p class="intro">选一处山河，展开未来的天气手札。</p><label class="field-label" for="city">Ⅰ · 你想观测哪里？</label><form id="searchForm"><div class="searchbox"><input id="city" placeholder="输入城市，如苏州 / London" value="苏州" autocomplete="off" enterkeyhint="search" maxlength="100"><button id="searchBtn" type="submit">寻城</button></div></form><div class="search-msg" id="searchMsg" role="status">输入后点击「寻城」，从结果中选择地区。</div><div class="results" id="results"></div><div class="quick"><button data-city="suzhou">苏州</button><button data-city="beijing">北京</button><button data-city="tokyo">东京</button><button data-city="london">伦敦</button></div><div class="chosen" id="chosen"></div><details class="coordinates"><summary>使用经纬度指定地区</summary><div class="coordinate-row"><input id="lat" placeholder="纬度 -90～90" aria-label="纬度" inputmode="decimal"><input id="lon" placeholder="经度 -180～180" aria-label="经度" inputmode="decimal"><button id="setCoords">确定</button></div></details><span class="field-label">Ⅱ · 展开多长的未来？</span><div class="days"><button class="day-choice parchment" data-days="3" aria-pressed="true"><span class="tick">✦</span><span class="rune">☽</span><strong>三日之卷</strong><small>今天起 · 3 DAYS</small></button><button class="day-choice parchment" data-days="5" aria-pressed="false"><span class="tick">✦</span><span class="rune">✧</span><strong>五日之卷</strong><small>今天起 · 5 DAYS</small></button></div><button class="primary" id="start">施展观天术</button><div class="error" id="entryError" hidden role="alert"></div><div class="network-help" id="networkHelp" hidden><div id="failures"></div><p>若在聊天窗口预览中打开，请先下载 HTML，用 Chrome / Edge 打开。若仍失败，可切换网络再试。</p><a id="testAPI" href="https://api.open-meteo.com/" target="_blank" rel="noopener">↗ 单独打开天气接口测试</a><p>新页面若出现一大段 JSON 数据，说明该页面可访问接口；若仍无法加载，当前网络可能无法连接该服务。</p><button class="text-button" id="copyError">复制错误信息</button></div><div class="entry-actions"><button class="text-button" id="demo">先看看魔法沙盘 · 演示</button></div><p class="entry-note">真实预报需联网 · 无需登录<br>三家气象中心模型，经 Open-Meteo 统一获取</p></div></section>
-<section class="forecast" id="forecast" hidden><div class="place-bar"><h1 class="place-name" id="placeTitle"></h1><div class="place-actions"><button id="refresh">重新观测</button><button id="change">换一处山河</button></div></div><div class="banner" id="banner" hidden></div><section class="scene-controls" aria-label="沙盘景观与天气"><div class="control-caption"><span>Ⅰ · 选择一片山河</span><span id="sceneName">草原河谷</span></div><div class="terrain-picker" id="terrainPicker" role="group" aria-label="选择景观"></div><div class="weather-controls"><label for="weatherSelect">Ⅱ · 沙盘天气</label><select id="weatherSelect" aria-describedby="visualNote"><option value="forecast">跟随预报</option><option value="sun">晴天</option><option value="cloud">阴天</option><option value="rain1">小雨</option><option value="rain2">中雨</option><option value="rain3">大雨</option><option value="snow1">小雪</option><option value="snow2">中雪</option><option value="snow3">大雪</option><option value="fog">雾</option><option value="wind">大风</option></select><button id="restoreWeather" class="btn-inline" hidden>返回预报</button><button id="pauseWeather" class="btn-inline" aria-pressed="false">暂停动效</button></div><div class="visual-note" id="visualNote">沙盘天气跟随所选预报时段。</div></section><div class="sandtable" id="sandtable"><img class="sand-art" id="sandArt" width="128" height="128" alt="木桌上的立体草原沙盘，微缩山坡、蜿蜒河流与岩石山峰" decoding="sync"><img class="terrain-art" id="terrainArt" alt="微缩草原景观" width="128" height="128"><div class="scene-magic" id="sceneMagic" aria-hidden="true"><div class="magic-ring"></div><div class="magic-column"></div><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div><div class="weather-tint" id="tint"></div><div class="sandbox-sky"><canvas class="weather-fx" id="fx" width="480" height="380" aria-hidden="true"></canvas></div><div class="weather-summary"><div class="current-date" id="currentDate"></div><div class="current-time" id="currentTime"></div><div class="current-temp" id="currentTemp"></div><div class="current-condition" id="currentCondition"></div></div><div class="sand-label">山河 · 观天沙盘</div><div class="scrubber"><button id="prev" aria-label="上一个3小时时段">‹</button><div class="scrub-label"><strong id="timeLabel"></strong><span>切换时段，看沙盘里的风雨</span></div><button id="next" aria-label="下一个3小时时段">›</button></div></div><div class="scroll-area"><div class="section-top"><h2>未来天气手札</h2><span id="daysLabel"></span></div><div class="day-strip" id="dayStrip" role="tablist" aria-label="选择预报日期"></div><button class="summary-scroll parchment" id="openScroll" aria-haspopup="dialog"><div class="summary-heading"><strong id="scrollDate"></strong><span>展开羊皮卷 ↗</span></div><div class="summary-columns"><div class="summary-item">全天温度<strong id="dailyTemp"></strong></div><div class="summary-item">全天降水<strong id="dailyRain"></strong></div><div class="summary-item">最大风速<strong id="dailyWind"></strong></div></div><div class="summary-bottom"><span id="dailyWeather"></span><span>每 3 小时 · 图标＋详情</span></div></button><div class="consensus" id="consensus"></div><details class="method"><summary>✧ 预报来自哪里，如何综合？</summary><p>ECMWF IFS（欧洲）、NOAA GFS（美国）、DWD ICON（德国），通过 Open-Meteo 统一读取。可用模型少于三家时会明确提示。</p><p>每个时段覆盖 3 小时：温度与湿度取均值，降水取各模型的 3 小时累计值再平均，风速取可用模型的时段最大值。天气类型采用模型与小时样本多数判断，平票优先呈现较显著的天气。全天数据从完整逐小时模型预报计算。</p><p>详情标记规则：✓ 需至少3个模型天气类型一致、温差≤2°C、3小时降水差≤2mm、风速差≤3m/s，且数据完整；! 表示少于2个模型、缺少关键数据、天气类型一致率不足2/3、温差&gt;5°C、风速差≥8m/s，或出现明显干湿分歧（一家≥5mm、另一家≤0.2mm）；其余情况为 ?。这是本页设定的一致性规则，不是经校准的预报准确率。</p><p>一致性表示天气类型相同的样本占比，温差表示该时段各模型平均温度的最大差值；均不代表预报准确率。综合结果为本页计算，不是官方预警。时段以所选地区时区显示，今天已经过去的时段也保留作对照。</p><p>数据：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">CC BY 4.0</a>；地点检索：GeoNames。仅供个人非商业使用。</p></details><div class="footer" id="footer"></div></div></section></main>
+<section class="forecast" id="forecast" hidden><div class="place-bar"><h1 class="place-name" id="placeTitle"></h1><div class="place-actions"><button id="refresh">重新观测</button><button id="change">换一处山河</button></div></div><div class="banner" id="banner" hidden></div><section class="scene-controls" aria-label="沙盘景观与天气"><div class="control-caption"><span>Ⅰ · 选择一片山河</span><span id="sceneName">草原河谷</span></div><div class="terrain-picker" id="terrainPicker" role="group" aria-label="选择景观"></div><div class="weather-controls"><label for="weatherSelect">Ⅱ · 沙盘天气</label><select id="weatherSelect" aria-describedby="visualNote"><option value="forecast">跟随预报</option><option value="sun">晴天</option><option value="cloud">阴天</option><option value="rain1">小雨</option><option value="rain2">中雨</option><option value="rain3">大雨</option><option value="snow1">小雪</option><option value="snow2">中雪</option><option value="snow3">大雪</option><option value="fog">雾</option><option value="wind">大风</option></select><button id="restoreWeather" class="btn-inline" hidden>返回预报</button><button id="pauseWeather" class="btn-inline" aria-pressed="false">暂停动效</button></div><div class="visual-note" id="visualNote">沙盘天气跟随所选预报时段。</div></section><div class="sandtable" id="sandtable"><img class="sand-art" id="sandArt" width="128" height="128" alt="木桌上的立体草原沙盘，微缩山坡、蜿蜒河流与岩石山峰" decoding="sync"><img class="terrain-art" id="terrainArt" alt="微缩草原景观" width="128" height="128"><div class="scene-magic" id="sceneMagic" aria-hidden="true"><div class="magic-ring"></div><div class="magic-column"></div><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div><div class="weather-tint" id="tint"></div><div class="sandbox-sky"><canvas class="weather-fx" id="fx" width="480" height="380" aria-hidden="true"></canvas></div><div class="weather-summary"><div class="current-date" id="currentDate"></div><div class="current-time" id="currentTime"></div><div class="current-temp" id="currentTemp"></div><div class="current-condition" id="currentCondition"></div></div><div class="sand-label">山河 · 观天沙盘</div><div class="scrubber"><button id="prev" aria-label="上一个3小时时段">‹</button><div class="scrub-label"><strong id="timeLabel"></strong><span>切换时段，看沙盘里的风雨</span></div><button id="next" aria-label="下一个3小时时段">›</button></div></div><div class="scroll-area"><div class="section-top"><h2>未来天气手札</h2><span id="daysLabel"></span></div><div class="day-strip" id="dayStrip" role="tablist" aria-label="选择预报日期"></div><button class="summary-scroll parchment" id="openScroll" aria-haspopup="dialog"><div class="summary-heading"><strong id="scrollDate"></strong><span>展开羊皮卷 ↗</span></div><div class="summary-columns"><div class="summary-item">全天温度<strong id="dailyTemp"></strong></div><div class="summary-item">全天降水<strong id="dailyRain"></strong></div><div class="summary-item">最大风速<strong id="dailyWind"></strong></div></div><div class="summary-bottom"><span id="dailyWeather"></span><span>横滑时段 · 雨量与风力走势</span></div></button><div class="consensus" id="consensus"></div><details class="method"><summary>✧ 预报来自哪里，如何综合？</summary><p>ECMWF IFS（欧洲）、NOAA GFS（美国）、DWD ICON（德国），通过 Open-Meteo 统一读取。可用模型少于三家时会明确提示。</p><p>每个时段覆盖 3 小时：温度与湿度取均值，降水取各模型的 3 小时累计值再平均，风速取可用模型的时段最大值。天气类型采用模型与小时样本多数判断，平票优先呈现较显著的天气。全天数据从完整逐小时模型预报计算。</p><p>详情标记规则：✓ 需至少3个模型天气类型一致、温差≤2°C、3小时降水差≤2mm、风速差≤3m/s，且数据完整；! 表示少于2个模型、缺少关键数据、天气类型一致率不足2/3、温差&gt;5°C、风速差≥8m/s，或出现明显干湿分歧（一家≥5mm、另一家≤0.2mm）；其余情况为 ?。这是本页设定的一致性规则，不是经校准的预报准确率。</p><p>一致性表示天气类型相同的样本占比，温差表示该时段各模型平均温度的最大差值；均不代表预报准确率。综合结果为本页计算，不是官方预警。时段以所选地区时区显示，今天已经过去的时段也保留作对照。</p><p>数据：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">CC BY 4.0</a>；地点检索：GeoNames。仅供个人非商业使用。</p></details><div class="footer" id="footer"></div></div></section></main>
 <div class="loading" id="loading" hidden role="status" aria-live="polite"><div><div class="loading-circle">✧</div><h2>正在聆听远方的风</h2><p>汇集欧洲、美国与德国的预报<br>连接较慢时会自动重试，可随时取消。</p><button class="text-button" id="cancelLoad">取消观测</button></div></div>
-<div class="modal" id="modal" hidden><section class="scroll-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1" id="scrollPanel"><div class="modal-head"><button class="close" id="closeModal" aria-label="收起羊皮卷">×</button><h2 id="modalTitle"></h2><p id="modalSubtitle"></p></div><div class="hour-list" id="hourList"></div><div class="modal-end"><div class="trust-legend"><span class="trust-consistent">✓ 足够一致</span><span class="trust-question">? 存疑</span><span class="trust-uncertain">! 十分不确定</span></div>点击标记查看依据 · 标记表示模型一致性，不是准确率。<br>轻触任一时段「映入沙盘」，可在沙盘中查看对应天气。<br>点击卷轴外的空白处收起。</div></section></div>
+<div class="modal" id="modal" hidden><section class="scroll-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1" id="scrollPanel"><div class="modal-head"><button class="close" id="closeModal" aria-label="收起羊皮卷">×</button><h2 id="modalTitle"></h2><p id="modalSubtitle"></p></div><div class="scroll-body" id="scrollBody">
+<section class="hour-section" aria-labelledby="hourTitle">
+<div class="hour-section-head"><h3 id="hourTitle">分时天气</h3><div class="slot-navigation" role="group" aria-label="左右切换天气时段"><button type="button" id="detailPrev" aria-label="上一个时段" aria-controls="hourList">‹</button><span class="slot-position" id="slotPosition"></span><button type="button" id="detailNext" aria-label="下一个时段" aria-controls="hourList">›</button></div></div>
+<div class="hour-list" id="hourList" role="region" aria-label="每 3 小时天气卡片，可横向滑动"></div>
+</section>
+<section class="weather-trend" aria-labelledby="trendTitle">
+<div class="trend-head"><div class="trend-title"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v14h14M5 13c3 0 3-6 6-6 2 0 2 3 4 3l2-4"/></svg><h3 id="trendTitle">雨量与风力</h3></div>
+<div class="trend-modes" role="group" aria-label="选择折线图内容"><button type="button" data-trend="rain" aria-pressed="false">雨量</button><button type="button" data-trend="wind" aria-pressed="false">风力</button><button type="button" data-trend="both" aria-pressed="true">两者</button></div></div>
+<p class="trend-mode-note" id="trendNote"></p>
+<svg class="trend-graph" id="trendGraph" viewBox="0 0 360 148" role="img" aria-label="当天每 3 小时雨量与风力变化"></svg>
+<div class="trend-reading" id="trendReading"></div>
+</section>
+<div class="modal-end"><div class="trust-legend"><span class="trust-consistent">✓ 足够一致</span><span class="trust-question">? 存疑</span><span class="trust-uncertain">! 十分不确定</span></div>左右滑动查看时段，轻触「映入沙盘」查看对应天气。<br>点击标记查看模型一致性依据。</div>
+</div>
+</section></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -275,7 +369,147 @@ function assessTrust(slot,isDemo=false){
  return result('question','?','存疑',reasons);
 }
 function trustBadge(slot){const trust=assessTrust(slot,forecastData?.demo);const button=element('button','trust-badge trust-'+trust.level,trust.symbol);button.type='button';button.setAttribute('aria-label',trust.description);button.setAttribute('aria-expanded','false');button.title=trust.description;const note=element('div','trust-explain',trust.description);note.hidden=true;button.addEventListener('click',()=>{note.hidden=!note.hidden;button.setAttribute('aria-expanded',String(!note.hidden))});return{button,note}}
-function openScroll(){const d=forecastData.days[selectedDay];$('modalTitle').textContent=dateLabel(d.date)+' · 天气详卷';$('modalSubtitle').textContent=forecastData.place.name+' · '+forecastData.timezone+' · '+(forecastData.demo?'演示数据':'每 3 小时综合预报');const list=$('hourList');list.replaceChildren();d.slots.forEach((s,i)=>{const row=element('div','hour-row'+(i===selectedSlot?' selected':''));const time=element('div','hour-time',s.start);time.append(element('small','','至 '+s.end));const mid=element('div');const condition=element('div','hour-weather');const pic=element('span');pic.innerHTML=icon(s.kind);const info=element('div');const trust=trustBadge(s),title=element('div','weather-title');title.append(element('strong','',NAMES[s.kind]),trust.button);info.append(title,element('small','','降水 '+n(s.rain,1)+' mm · 风 '+n(s.wind,1)+' m/s'),element('small','','湿度 '+n(s.humidity)+'% · '+s.models.length+' 个模型'));condition.append(pic,info);mid.append(condition,trust.note);const detail=element('details','model-details');detail.append(element('summary','','查看模型分歧'));s.models.forEach(m=>detail.append(element('div','',m.name+'：'+NAMES[m.kind]+' '+n(m.temp,1)+'° · '+n(m.rain,1)+' mm')));mid.append(detail);const b=element('button','hour-detail-action','映入沙盘 ↗');b.addEventListener('click',()=>{selectedSlot=i;updateScene();closeScroll()});mid.append(b);row.append(time,mid,element('div','hour-temp',n(s.temp)+'°'));list.append(row)});$('modal').hidden=false;$('app').inert=true;document.body.style.overflow='hidden';$('scrollPanel').focus();list.scrollTop=0}
+let trendMode='both',detailSlot=0,detailScrollFrame=null;
+const SVG_NS='http://www.w3.org/2000/svg';
+const SERIES={
+ rain:{name:'雨量',unit:'mm',key:'rain'},
+ wind:{name:'风力',unit:'m/s',key:'wind'}
+};
+function svgNode(name,attrs,text){
+ const node=document.createElementNS(SVG_NS,name);
+ for(const [key,value] of Object.entries(attrs))node.setAttribute(key,String(value));
+ if(text!==undefined)node.textContent=text;
+ return node;
+}
+function trendScale(values){
+ const high=Math.max(0,...values.filter(finite)),rough=(high||3)/3;
+ const power=10**Math.floor(Math.log10(rough));
+ return [1,2,2.5,5,10].find(s=>s*power>=rough)*power;
+}
+function roundedTrend(points){
+ // Limit the tangents to adjacent slopes so the curve never implies negative rain
+ // or a peak higher than its neighboring samples. Missing samples break the line.
+ let result='';
+ for(let i=0;i<points.length;i++){
+  const b=points[i],a=points[i-1];
+  if(!b)continue;
+  if(!a){result+='M'+b[0]+','+b[1];continue}
+  const slope=(b[1]-a[1])/(b[0]-a[0]);
+  const tangent=(other)=>slope*other>0?2*slope*other/(slope+other):0;
+  const prev=points[i-2],next=points[i+1],dx=(b[0]-a[0])/3;
+  const left=prev?tangent((a[1]-prev[1])/(a[0]-prev[0])):slope;
+  const right=next?tangent((next[1]-b[1])/(next[0]-b[0])):slope;
+  result+='C'+(a[0]+dx)+','+(a[1]+left*dx)+' '+(b[0]-dx)+','+(b[1]-right*dx)+' '+b[0]+','+b[1];
+ }
+ return result;
+}
+function renderTrend(slots){
+ const svg=$('trendGraph'),series=trendMode==='both'?[SERIES.rain,SERIES.wind]:[SERIES[trendMode]],slot=slots[detailSlot];
+ const left=39,right=321,top=23,bottom=117,stepX=(right-left)/Math.max(1,slots.length-1);
+ const x=i=>left+i*stepX;
+ const enabled=series.some(({key})=>slots.some(s=>finite(s[key])));
+ $('trendNote').textContent=trendMode==='both'?'雨量：3 小时累计（左轴） · 风速：时段最大值（右轴）':trendMode==='rain'?'各时段 3 小时累计降水':'各时段最大风速';
+ svg.replaceChildren();
+ svg.setAttribute('aria-label',(trendMode==='both'?'雨量与风力':series[0].name)+'变化趋势 · 每 3 小时一个数据点');
+ if(enabled){
+  const bandL=Math.max(left,x(detailSlot)-stepX/2),bandR=Math.min(right,x(detailSlot)+stepX/2);
+  svg.append(svgNode('rect',{class:'selection-band',x:bandL,y:top,width:bandR-bandL,height:bottom-top,rx:3}));
+  for(let i=0;i<=3;i++){
+   const y=bottom-i*(bottom-top)/3;
+   svg.append(svgNode('line',{class:'grid-line',x1:left,x2:right,y1:y,y2:y}));
+  }
+  series.forEach(({key,unit,name},j)=>{
+   const g=svgNode('g',{class:'trend-'+key}),axis=j===1?right+6:left-6,anchor=j===1?'start':'end';
+   g.append(svgNode('text',{x:axis,y:14,'text-anchor':anchor},unit));
+   svg.append(g);
+   if(!slots.some(s=>finite(s[key]))){g.append(svgNode('text',{x:180,y:key==='rain'?42:56,'text-anchor':'middle'},name+'暂无数据'));return}
+   const step=trendScale(slots.map(s=>s[key])),y=v=>bottom-v/(3*step)*(bottom-top);
+   for(let i=0;i<=3;i++){
+    const value=i*step;
+    g.append(svgNode('text',{x:axis,y:y(value)+3.5,'text-anchor':anchor},Number(value.toPrecision(3))));
+   }
+   const points=slots.map((s,i)=>finite(s[key])?[x(i),y(s[key])]:null);
+   g.append(svgNode('path',{d:roundedTrend(points),class:'curve'}));
+   points.forEach((p,i)=>{if(p)g.append(svgNode('circle',{cx:p[0],cy:p[1],r:i===detailSlot?4:2.6,class:i===detailSlot?'active-point':''}))});
+  });
+  slots.forEach((s,i)=>{
+   svg.append(svgNode('text',{x:x(i),y:138,'text-anchor':'middle','font-weight':i===detailSlot?'700':'400'},s.start));
+   const hit=svgNode('rect',{class:'hit-slot',x:x(i)-stepX/2,y:top,width:stepX,height:148-top});
+   hit.addEventListener('click',()=>slideToSlot(i,true));
+   svg.append(hit);
+  });
+ }else{
+  svg.append(svgNode('text',{x:180,y:78,'text-anchor':'middle',class:'trend-empty'},'所选指标暂无数据'));
+ }
+ $('trendReading').replaceChildren(element('span','',slot.start+'–'+slot.end),...series.map(({key,name,unit})=>element('span','trend-value trend-'+key,name+' '+(finite(slot[key])?n(slot[key],1)+' '+unit:'暂无数据'))));
+}
+function detailCards(){return [...$('hourList').children]}
+function slotLeft(cards,i){return cards[i].offsetLeft-cards[0].offsetLeft}
+function updateDetailSlot(i){
+ detailSlot=i;
+ const slots=forecastData.days[selectedDay].slots;
+ detailCards().forEach((row,j)=>row.classList.toggle('selected',j===i));
+ $('slotPosition').textContent=(i+1)+' / '+slots.length;
+ $('detailPrev').disabled=i===0;
+ $('detailNext').disabled=i===slots.length-1;
+ renderTrend(slots);
+}
+function slideToSlot(i,animate){
+ const cards=detailCards();
+ i=Math.max(0,Math.min(i,cards.length-1));
+ $('hourList').scrollTo({left:slotLeft(cards,i),behavior:animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+ if(!animate)updateDetailSlot(i);
+}
+$('hourList').addEventListener('scroll',()=>{
+ if(detailScrollFrame!==null)return;
+ detailScrollFrame=requestAnimationFrame(()=>{
+  detailScrollFrame=null;
+  if($('modal').hidden)return;
+  const left=$('hourList').scrollLeft,cards=detailCards();
+  let closest=0;
+  for(let i=1;i<cards.length;i++)if(Math.abs(slotLeft(cards,i)-left)<Math.abs(slotLeft(cards,closest)-left))closest=i;
+  if(closest!==detailSlot)updateDetailSlot(closest);
+ });
+},{passive:true});
+$('detailPrev').addEventListener('click',()=>slideToSlot(detailSlot-1,true));
+$('detailNext').addEventListener('click',()=>slideToSlot(detailSlot+1,true));
+document.querySelectorAll('[data-trend]').forEach(button=>button.addEventListener('click',()=>{
+ trendMode=button.dataset.trend;
+ document.querySelectorAll('[data-trend]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ renderTrend(forecastData.days[selectedDay].slots);
+}));
+function openScroll(){
+ const d=forecastData.days[selectedDay];
+ $('modalTitle').textContent=dateLabel(d.date)+' · 天气详卷';
+ $('modalSubtitle').textContent=forecastData.place.name+' · '+forecastData.timezone+' · '+(forecastData.demo?'演示数据':'每 3 小时综合预报');
+ const list=$('hourList');
+ list.replaceChildren();
+ d.slots.forEach((s,i)=>{
+  const row=element('div','hour-row'),head=element('div','hour-card-head'),time=element('div','hour-time',s.start);
+  time.append(element('small','','至 '+s.end));
+  head.append(time,element('div','hour-temp',n(s.temp)+'°'));
+  const condition=element('div','hour-weather'),pic=element('span'),info=element('div');
+  pic.innerHTML=icon(s.kind);
+  const trust=trustBadge(s),title=element('div','weather-title');
+  title.append(element('strong','',NAMES[s.kind]),trust.button);
+  info.append(title,element('small','','降水 '+n(s.rain,1)+' mm · 风 '+n(s.wind,1)+' m/s'),element('small','','湿度 '+n(s.humidity)+'% · '+s.models.length+' 个模型'));
+  condition.append(pic,info);
+  const detail=element('details','model-details');
+  detail.append(element('summary','','查看模型分歧'));
+  s.models.forEach(m=>detail.append(element('div','',m.name+'：'+NAMES[m.kind]+' '+n(m.temp,1)+'° · '+n(m.rain,1)+' mm')));
+  const b=element('button','hour-detail-action','映入沙盘 ↗');
+  b.type='button';
+  b.addEventListener('click',()=>{selectedSlot=i;updateScene();closeScroll()});
+  row.append(head,condition,trust.note,detail,b);
+  list.append(row);
+ });
+ $('modal').hidden=false;
+ $('app').inert=true;
+ document.body.style.overflow='hidden';
+ $('scrollBody').scrollTop=0;
+ slideToSlot(selectedSlot,false);
+ $('scrollPanel').focus({preventScroll:true});
+}
 function closeScroll(){$('modal').hidden=true;$('app').inert=false;document.body.style.overflow='';$('openScroll').focus({preventScroll:true})}
 // Medium-detail cached atmosphere: sprites are rasterized once, then composited at 24 fps.
 const LANDSCAPES=[{id:'grass',name:'草原河谷',symbol:'♧'},{id:'castle',name:'山野城堡',symbol:'♜'},{id:'snow',name:'雪山峡谷',symbol:'△'},{id:'desert',name:'金色沙漠',symbol:'☼'},{id:'forest',name:'热带雨林',symbol:'❧'}];
@@ -316,5 +550,5 @@ $('restoreWeather').addEventListener('click',()=>{manualWeather='forecast';$('we
 $('pauseWeather').addEventListener('click',()=>{motionPaused=!motionPaused;$('pauseWeather').setAttribute('aria-pressed',String(motionPaused));$('pauseWeather').textContent=motionPaused?'继续动效':'暂停动效';if(motionPaused)cancelAnimationFrame(raf);else resumeWeather()});
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(items=>{sceneIsVisible=items[0].isIntersecting;if(sceneIsVisible)resumeWeather();else cancelAnimationFrame(raf)},{threshold:.01});observer.observe($('sandtable'))}
 reduced.addEventListener?.('change',()=>{if(reduced.matches)cancelAnimationFrame(raf);else resumeWeather()});
-$('cancelLoad').addEventListener('click',()=>forecastAbort?.abort());$('copyError').addEventListener('click',async()=>{const text='风语沙盘天气连接诊断\n'+new Date().toISOString()+'\n'+lastFailureDetails.join('\n')+'\n'+location.protocol+' · '+navigator.userAgent;try{await navigator.clipboard.writeText(text);$('copyError').textContent='已复制'}catch{$('copyError').textContent='请截图上方错误详情'}});$('searchForm').addEventListener('submit',searchCity);document.querySelectorAll('[data-city]').forEach(b=>b.addEventListener('click',()=>{searchGeneration++;searchAbort?.abort();$('searchBtn').disabled=false;locationChoice={...PRESETS[b.dataset.city]};$('results').replaceChildren();$('searchMsg').textContent='已选择地区。';updateChosen()}));document.querySelectorAll('[data-days]').forEach(b=>b.addEventListener('click',()=>{days=Number(b.dataset.days);document.querySelectorAll('[data-days]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));loadWeather()}));$('setCoords').addEventListener('click',()=>{const a=$('lat').value.trim(),o=$('lon').value.trim(),lat=Number(a),lon=Number(o);if(!a||!o||!Number.isFinite(lat)||!Number.isFinite(lon)||lat< -90||lat>90||lon< -180||lon>180){$('searchMsg').textContent='请填写有效纬度（-90～90）与经度（-180～180）。';return}searchGeneration++;searchAbort?.abort();$('searchBtn').disabled=false;$('results').replaceChildren();locationChoice={name:'自选地区',latitude:lat,longitude:lon};updateChosen();$('searchMsg').textContent='已使用经纬度指定地区。'});$('start').addEventListener('click',loadWeather);$('demo').addEventListener('click',createDemo);$('refresh').addEventListener('click',()=>{if(forecastData){locationChoice={...forecastData.place};days=forecastData.requestedDays;loadWeather()}});$('change').addEventListener('click',()=>{cancelAnimationFrame(raf);$('forecast').hidden=true;$('entry').hidden=false;$('city').focus();window.scrollTo({top:0,behavior:'instant'})});$('prev').addEventListener('click',()=>moveSlot(-1));$('next').addEventListener('click',()=>moveSlot(1));$('openScroll').addEventListener('click',openScroll);$('closeModal').addEventListener('click',closeScroll);$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeScroll()});document.addEventListener('keydown',e=>{if($('modal').hidden)return;if(e.key==='Escape')closeScroll();if(e.key==='Tab'){const focusables=[...$('scrollPanel').querySelectorAll('button,summary')],first=focusables[0],last=focusables.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('scrollPanel'))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||document.activeElement===$('scrollPanel'))){e.preventDefault();first.focus()}}});const entryArt=document.createElement('img');entryArt.className='entry-art';entryArt.alt='';entryArt.setAttribute('aria-hidden','true');entryArt.src=FIXED_DESK;$('entry').prepend(entryArt);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else resumeWeather()});$('sandArt').src=FIXED_DESK;$('sandArt').alt='固定木桌与空沙盘底座';document.querySelector('.sandbox-sky').style.clipPath=SCENE_MASK;$('tint').style.clipPath=SCENE_MASK;updateChosen();chooseLandscape('grass');
+$('cancelLoad').addEventListener('click',()=>forecastAbort?.abort());$('copyError').addEventListener('click',async()=>{const text='风语沙盘天气连接诊断\n'+new Date().toISOString()+'\n'+lastFailureDetails.join('\n')+'\n'+location.protocol+' · '+navigator.userAgent;try{await navigator.clipboard.writeText(text);$('copyError').textContent='已复制'}catch{$('copyError').textContent='请截图上方错误详情'}});$('searchForm').addEventListener('submit',searchCity);document.querySelectorAll('[data-city]').forEach(b=>b.addEventListener('click',()=>{searchGeneration++;searchAbort?.abort();$('searchBtn').disabled=false;locationChoice={...PRESETS[b.dataset.city]};$('results').replaceChildren();$('searchMsg').textContent='已选择地区。';updateChosen()}));document.querySelectorAll('[data-days]').forEach(b=>b.addEventListener('click',()=>{days=Number(b.dataset.days);document.querySelectorAll('[data-days]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));loadWeather()}));$('setCoords').addEventListener('click',()=>{const a=$('lat').value.trim(),o=$('lon').value.trim(),lat=Number(a),lon=Number(o);if(!a||!o||!Number.isFinite(lat)||!Number.isFinite(lon)||lat< -90||lat>90||lon< -180||lon>180){$('searchMsg').textContent='请填写有效纬度（-90～90）与经度（-180～180）。';return}searchGeneration++;searchAbort?.abort();$('searchBtn').disabled=false;$('results').replaceChildren();locationChoice={name:'自选地区',latitude:lat,longitude:lon};updateChosen();$('searchMsg').textContent='已使用经纬度指定地区。'});$('start').addEventListener('click',loadWeather);$('demo').addEventListener('click',createDemo);$('refresh').addEventListener('click',()=>{if(forecastData){locationChoice={...forecastData.place};days=forecastData.requestedDays;loadWeather()}});$('change').addEventListener('click',()=>{cancelAnimationFrame(raf);$('forecast').hidden=true;$('entry').hidden=false;$('city').focus();window.scrollTo({top:0,behavior:'instant'})});$('prev').addEventListener('click',()=>moveSlot(-1));$('next').addEventListener('click',()=>moveSlot(1));$('openScroll').addEventListener('click',openScroll);$('closeModal').addEventListener('click',closeScroll);$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeScroll()});document.addEventListener('keydown',e=>{if($('modal').hidden)return;if(e.key==='Escape')closeScroll();if(e.key==='Tab'){const focusables=[...$('scrollPanel').querySelectorAll('button:not([disabled]),summary')],first=focusables[0],last=focusables.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('scrollPanel'))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||document.activeElement===$('scrollPanel'))){e.preventDefault();first.focus()}}});const entryArt=document.createElement('img');entryArt.className='entry-art';entryArt.alt='';entryArt.setAttribute('aria-hidden','true');entryArt.src=FIXED_DESK;$('entry').prepend(entryArt);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else resumeWeather()});$('sandArt').src=FIXED_DESK;$('sandArt').alt='固定木桌与空沙盘底座';document.querySelector('.sandbox-sky').style.clipPath=SCENE_MASK;$('tint').style.clipPath=SCENE_MASK;updateChosen();chooseLandscape('grass');
 </script></body></html>
