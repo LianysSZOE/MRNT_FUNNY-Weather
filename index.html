@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e8e9e6">
 <meta name="description" content="风语沙盘，多模型天气与分时预报">
-<title>风语沙盘 · WX 天气</title>
+<title>风语沙盘 · LEW 天气</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23f4f1e8%22%2F%3E%3Csvg%20x%3D%224%22%20y%3D%2223.5%22%20width%3D%2256%22%20height%3D%2217%22%20viewBox%3D%2228%2033%20345%20105%22%3E%3Cpath%20fill%3D%22%2318344d%22%20d%3D%22M28%2033H64V95H28ZM28%20101H64V108H114V137.5H28Z%20M122%2033H210V63H157V73H205V88C180%2092%20151%2094%20122%2095Z%20M122%20101C133%20101%20146%20101%20157%20100V108H215V137.5H122Z%20M213%2033H247.5L260.5%2080Q244%2082%20229%2085Z%20M279%2033H305.5L320%2073.5Q291%2074.5%20265%2079Z%20M339.5%2033H373L361.5%2073Q346%2072.5%20327%2073.5Z%20M230%2090.5Q263%2084%20294%2082.5L276.5%20137.5H244.5Z%20M294%2082.5Q308%2081%20322%2080L323.5%2085L325%2079.5Q345%2078.8%20360%2079L344%20137.5H309Z%22%2F%3E%3C%2Fsvg%3E%3C%2Fsvg%3E">
 <style>
 :root {
   color-scheme: light;
@@ -77,7 +78,7 @@ summary { cursor:pointer }
 .location span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 .location .ui-icon { width:20px; height:20px }
 .caret { width:7px; height:5px; flex:none }
-.brand { width:56px; line-height:0 }
+.brand { width:clamp(57px,16vw,76px); line-height:0; color:#18344d }
 .brand svg { width:100%; height:auto }
 .header-right { display:flex; align-items:center; justify-content:flex-end; gap:1px; white-space:nowrap; font-weight:850 }
 .header-right time { font-size:clamp(12px,3.45vw,16px) }
@@ -89,13 +90,19 @@ summary { cursor:pointer }
 .panel { background:var(--panel); border:1px solid #d1d2c775; border-radius:var(--radius) }
 .weather-display { background:var(--screen); color:var(--screen-ink); border:2px solid var(--screen-ink); border-radius:var(--radius); padding:10px 13px 12px; font-variant-numeric:tabular-nums }
 .display-heading { display:flex; justify-content:space-between; align-items:center; gap:5px }
-.display-heading h1 { font-size:19px; letter-spacing:-.055em }
+.display-heading h1 {
+  display:flex; align-items:center; gap:6px; margin:0; font:850 clamp(12px,3.7vw,16px)/1.2 var(--numbers);
+  letter-spacing:.025em; text-transform:uppercase;
+}
+.display-heading .fc-location-icon { width:15px; height:15px; flex:none; stroke-width:1.8 }
+.weather-display:not(.is-booting) .fc-location-icon { animation:fc-location 1s steps(1,end) infinite }
+@keyframes fc-location { 0% { opacity:1 } 50% { opacity:.24 } }
 .source-tag { font-size:11px; color:#ece9d9; white-space:nowrap }
 .display-main { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; min-height:94px; padding:4px 0 7px }
 .hero-temp { font:850 clamp(47px,16vw,82px)/1 var(--numbers); letter-spacing:-.085em; padding-right:.08em; white-space:nowrap }
 .hero-temp small { font-size:.62em; vertical-align:top; letter-spacing:0; margin-left:.035em }
 .display-caption { border-left:1px solid #efece0bf; padding-left:12px; display:grid; gap:2px; line-height:1.16; min-width:0 }
-.display-caption strong { font-size:clamp(17px,5.2vw,26px) }
+.display-caption strong { font-family:var(--numbers); font-size:clamp(13px,4.5vw,24px); overflow-wrap:anywhere }
 .display-caption span { font-size:clamp(13px,3.85vw,20px); font-weight:800; white-space:nowrap }
 .hero-icon { line-height:0 }
 .hero-icon .wx-icon { width:clamp(53px,19vw,117px); height:auto; stroke-width:1.65 }
@@ -130,12 +137,14 @@ summary { cursor:pointer }
   font-variant-numeric:tabular-nums; letter-spacing:-.05em;
 }
 .reading .reading-icon { justify-self:center; line-height:1 }
-.reading .wx-icon { width:37px; height:25px }
+.wx-icon--compact { width:31px; height:26px; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.reading .wx-icon--compact { width:33px; height:28px }
+.hour-weather .wx-icon--compact { width:32px; height:27px }
 .reading .range { text-align:right; font:800 1em/1.3 var(--numbers); white-space:nowrap }
 .reading .when { white-space:nowrap; font-weight:800 }
 .reading .reading-description { font-weight:800 }
 .reading.is-selected,.reading[aria-pressed=true] { background:var(--selected); border-color:transparent; color:var(--ink) }
-.reading.is-selected::before,.reading[aria-pressed=true]::before { position:absolute; content:""; inset:0 auto 0 0; width:7px; background:linear-gradient(90deg,var(--mint) 0 55%,var(--amber) 55%) }
+.reading.is-selected::before,.reading[aria-pressed=true]::before { position:absolute; content:""; inset:0 auto 0 0; width:7px; background:linear-gradient(90deg,var(--mint) 0 33.333%,var(--amber) 33.333% 66.667%,var(--red) 66.667%) }
 .tail-trace { justify-self:end; width:43%; height:23px; margin-right:5px }
 
 .bottom-nav {
@@ -144,10 +153,11 @@ summary { cursor:pointer }
   background-size:16px 16px,16px 16px,80px 80px,80px 80px;
 }
 .bottom-nav button { display:flex; justify-content:center; align-items:center; gap:4px; min-height:47px; border-color:transparent; font-size:14px; padding:4px 2px; white-space:nowrap; border-radius:9px; box-shadow:inset 0 -2px var(--nav-trim,var(--mint)) }
+.bottom-nav [data-view=forecast] { --nav-trim:var(--amber) }
 .bottom-nav [data-view=settings] { --nav-trim:var(--red) }
-.bottom-nav [aria-current=page] { color:var(--screen-ink); background:var(--screen); box-shadow:none }
+.bottom-nav [aria-current=page] { color:var(--screen-ink); background:var(--screen) }
 .bottom-nav .ui-icon { width:20px; height:20px }
-.nav-weather .wx-icon { width:28px; height:20px; stroke-width:2.15 }
+.nav-weather .wx-icon--compact { width:25px; height:22px; stroke-width:1.65 }
 
 .subpage { display:grid; gap:11px; padding-bottom:12px }
 .subpanel { padding:10px; display:grid; gap:7px; align-content:start }
@@ -183,6 +193,25 @@ summary { cursor:pointer }
 .loading-circle { animation:spin 1.5s linear infinite }
 @keyframes spin { to { transform:rotate(1turn) } }
 #screen-forecast { grid-template-columns:minmax(0,1fr) }
+@media (prefers-reduced-motion:no-preference) {
+  .forecast-entering { --forecast-card-duration:360ms }
+  .forecast-entering > .panel {
+    animation:forecast-cards-in var(--forecast-card-duration) ease-out both;
+  }
+  .forecast-entering :is(
+    .subpanel > .section-heading, #dayStrip .reading > *,
+    .forecast-detail > .section-heading, .hour-section-head, .trust-legend,
+    #hourList .hour-row > *, .weather-trend > *
+  ) {
+    animation:forecast-content-in 840ms ease-out var(--forecast-card-duration) both;
+  }
+}
+@keyframes forecast-cards-in {
+  from { opacity:0; transform:translateY(6px) }
+}
+@keyframes forecast-content-in {
+  from { opacity:0 }
+}
 .forecast-detail { min-width:0; padding:10px 0 8px }
 .forecast-detail > .section-heading { padding-inline:13px }
 .hour-section-head,.trend-head { display:flex; justify-content:space-between; align-items:center; gap:6px }
@@ -244,18 +273,102 @@ summary { cursor:pointer }
 }
 @media (max-width:350px) {
   .reading { grid-template-columns:minmax(45px,1fr) 33px minmax(0,1.05fr) auto; gap:4px; font-size:14px; padding-inline:8px }
-  .reading .wx-icon { width:33px }
+  .reading .wx-icon--compact { width:30px; height:26px }
   .display-main { gap:8px }
   .display-caption { padding-left:8px }
   .display-metrics div+div { padding-left:7px }
   .bottom-nav { gap:4px }
   .bottom-nav button { font-size:13px; gap:2px }
   .bottom-nav .ui-icon { width:17px }
-  .nav-weather .wx-icon { width:23px }
+  .nav-weather .wx-icon--compact { width:23px; height:20px }
   .weather-trend h3 { font-size:14px }
 }
 @media (prefers-reduced-motion:reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.001ms !important; transition-duration:.001ms !important }
+}
+.weather-display { position:relative; overflow:hidden; isolation:isolate; --fc-glyph-bg:var(--screen); --fc-motion-scale:2 }
+.weather-display::after {
+  content:""; position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
+  background:repeating-linear-gradient(to bottom,transparent 0 3px,#181813 3px 4px);
+  opacity:.065;
+}
+.fc-boot {
+  position:absolute; inset:0; z-index:2; display:grid; place-items:center; pointer-events:none;
+  background:radial-gradient(ellipse at center,#4f4e45,var(--screen) 72%);
+}
+.weather-display.is-booting .fc-boot { animation:fc-boot calc(.72s * var(--fc-motion-scale)) linear both }
+.weather-display.is-booting .display-heading,
+.weather-display.is-booting .display-main,
+.weather-display.is-booting .display-metrics { animation:fc-readout calc(.72s * var(--fc-motion-scale)) linear both }
+.fc-boot-lockup { display:grid; justify-items:center; gap:14px; transform:translateY(3px) }
+.fc-boot-logo { width:clamp(110px,34vw,166px); height:auto }
+.weather-display.is-booting .fc-boot-logo { animation:fc-logo calc(.54s * var(--fc-motion-scale)) steps(1,end) both }
+.fc-boot-trace { width:68%; height:2px; background:currentColor; opacity:.56; transform-origin:left center }
+.weather-display.is-booting .fc-boot-trace { animation:fc-trace calc(.43s * var(--fc-motion-scale)) steps(5,end) both }
+@keyframes fc-boot { 0%,73% { opacity:1 } 100% { opacity:0 } }
+@keyframes fc-readout {
+  0%,64% { opacity:0; clip-path:inset(0 0 80% 0) }
+  77% { opacity:.87; clip-path:inset(0 0 0 0) }
+  100% { opacity:1; clip-path:inset(0 0 0 0) }
+}
+@keyframes fc-logo {
+  0% { clip-path:inset(41% 0 41% 0); opacity:.52; transform:translateX(-1px) }
+  18% { clip-path:inset(20% 0 23% 0); opacity:.84; transform:translateX(1px) }
+  38%,100% { clip-path:inset(0); opacity:1; transform:none }
+}
+@keyframes fc-trace { 0%,25% { transform:scaleX(0) } 100% { transform:scaleX(1) } }
+
+.hero-icon .wx-icon { width:clamp(57px,20vw,125px); overflow:visible; stroke-width:1.72 }
+.fc-weather-art { shape-rendering:geometricPrecision }
+.reading,.hour-row,.bottom-nav button { --fc-glyph-bg:var(--card) }
+.reading.is-selected,.reading[aria-pressed=true],.hour-row.selected { --fc-glyph-bg:var(--selected) }
+.bottom-nav [aria-current=page] { --fc-glyph-bg:var(--screen) }
+.fc-ghost { opacity:0 }
+#screen-weather:not([hidden]) .fc-animated .fc-sun-ray {
+  transform-box:fill-box; transform-origin:center;
+  animation:fc-rays calc(2.8s * var(--fc-motion-scale)) steps(2,end) infinite alternate;
+}
+#screen-weather:not([hidden]) .fc-animated .fc-drift { animation:fc-cloud calc(4.6s * var(--fc-motion-scale)) steps(4,end) infinite alternate }
+#screen-weather:not([hidden]) .fc-animated .fc-drop {
+  animation:fc-rain calc(var(--fall,1s) * var(--fc-motion-scale)) steps(5,end) infinite;
+  animation-delay:calc(var(--phase,0s) * var(--fc-motion-scale));
+}
+#screen-weather:not([hidden]) .fc-animated .fc-flake {
+  animation:fc-snow calc(var(--fall,3.3s) * var(--fc-motion-scale)) steps(7,end) infinite;
+  animation-delay:calc(var(--phase,0s) * var(--fc-motion-scale));
+}
+#screen-weather:not([hidden]) .fc-animated .fc-air {
+  animation:fc-wind calc(var(--sweep,1.15s) * var(--fc-motion-scale)) steps(5,end) infinite;
+  animation-delay:calc(var(--phase,0s) * var(--fc-motion-scale));
+}
+#screen-weather:not([hidden]) .fc-animated .fc-ghost { animation:fc-slip calc(.16s * var(--fc-motion-scale)) calc(.64s * var(--fc-motion-scale)) steps(1,end) both }
+@keyframes fc-rays { from { opacity:.68; transform:scale(.88) } to { opacity:1; transform:scale(1.14) } }
+@keyframes fc-cloud { from { transform:translateX(-.8px) } to { transform:translateX(1.25px) } }
+@keyframes fc-rain {
+  0% { opacity:0; transform:translate(0,-2px) }
+  16%,80% { opacity:1 }
+  100% { opacity:0; transform:translate(var(--push,0px),4px) }
+}
+@keyframes fc-snow {
+  0% { opacity:0; transform:translate(-1px,-3px) }
+  20% { opacity:1 }
+  49% { transform:translate(.9px,0) }
+  80% { opacity:1 }
+  100% { opacity:0; transform:translate(-.7px,3px) }
+}
+@keyframes fc-wind { 0% { opacity:.48; transform:translateX(-1.6px) } 68% { opacity:1 } 100% { opacity:.45; transform:translateX(2px) } }
+@keyframes fc-slip {
+  0%,100% { opacity:0 }
+  28% { opacity:.29; transform:translateX(1px) }
+  66% { opacity:.2; transform:translateX(-.7px) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .weather-display.is-booting .fc-boot { display:none }
+  .weather-display.is-booting .display-heading,
+  .weather-display.is-booting .display-main,
+  .weather-display.is-booting .display-metrics,
+  #screen-weather .fc-animated *,
+  .weather-display:not(.is-booting) .fc-location-icon { animation:none !important }
 }
 </style>
 </head>
@@ -270,20 +383,15 @@ summary { cursor:pointer }
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="i-trace" viewBox="0 0 150 23" preserveAspectRatio="none"><path class="wire mint" d="M0 7h120l13-5h17"/><path class="wire amber" d="M0 13h120l13-5h17"/><path class="wire red" d="M0 19h120l13-5h17"/></symbol>
+  <symbol id="lew-mark" viewBox="28 33 345 105"><path fill="currentColor" d="M28 33H64V95H28ZM28 101H64V108H114V137.5H28Z M122 33H210V63H157V73H205V88C180 92 151 94 122 95Z M122 101C133 101 146 101 157 100V108H215V137.5H122Z M213 33H247.5L260.5 80Q244 82 229 85Z M279 33H305.5L320 73.5Q291 74.5 265 79Z M339.5 33H373L361.5 73Q346 72.5 327 73.5Z M230 90.5Q263 84 294 82.5L276.5 137.5H244.5Z M294 82.5Q308 81 322 80L323.5 85L325 79.5Q345 78.8 360 79L344 137.5H309Z"/></symbol>
 </svg>
 <main class="app" id="app">
   <header class="masthead">
     <button class="location plain" id="change" type="button" aria-label="切换城市" aria-expanded="false" aria-controls="entry">
       <svg class="ui-icon"><use href="#i-pin"/></svg><span id="placeTitle">苏州</span><svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M0 0h12L6 8Z" fill="currentColor"/></svg>
     </button>
-    <div class="brand" aria-label="WX 风语沙盘" role="img">
-      <svg viewBox="0 0 92 42" aria-hidden="true">
-        <defs><mask id="wx-stripes"><path fill="white" d="M0 7h86v7H0zm0 9h86v5H0zm0 7h86v5H0zm0 7h86v8H0z"/></mask></defs>
-        <g fill="currentColor" mask="url(#wx-stripes)">
-          <path d="M2 7h8l5 21 6-21h8l6 21 5-21h8l-8 31H30l-5-18-5 18H10Z"/>
-          <path d="M49 7h11l8 10 8-10h10L73 23l14 15H76l-9-10-9 10H47l15-15Z"/>
-        </g><path fill="var(--mint)" d="M84 0h8v8h-8Z"/>
-      </svg>
+    <div class="brand" aria-label="LEW 风语沙盘" role="img">
+      <svg viewBox="0 0 345 105" aria-hidden="true"><use href="#lew-mark"/></svg>
     </div>
     <div class="header-right">
       <time id="headerDate"></time>
@@ -315,17 +423,26 @@ summary { cursor:pointer }
   <div class="forecast" id="forecast" hidden>
     <div class="banner" id="banner" role="status" hidden></div>
     <section id="screen-weather" class="screen home" aria-label="天气">
-      <section class="weather-display" aria-labelledby="heroTitle">
-        <div class="display-heading"><h1 id="heroTitle">当前天气</h1><span id="sourceTag" class="source-tag"></span></div>
+      <section class="weather-display" id="weatherDisplay" lang="en" aria-labelledby="heroTitle">
+        <div class="fc-boot" id="fcBoot" aria-hidden="true" hidden>
+          <div class="fc-boot-lockup">
+            <svg viewBox="0 0 345 105" class="fc-boot-logo" aria-hidden="true"><use href="#lew-mark"/></svg>
+            <div class="fc-boot-trace"></div>
+          </div>
+        </div>
+        <div class="display-heading">
+          <h1 id="heroTitle"><svg class="ui-icon fc-location-icon" aria-hidden="true"><use href="#i-pin"/></svg>WEATHER</h1>
+          <span id="sourceTag" class="source-tag"></span>
+        </div>
         <div class="display-main">
           <span id="heroTemp" class="hero-temp"></span>
           <div class="display-caption"><strong id="heroCondition"></strong><span id="heroRange"></span></div>
           <div id="heroIcon" class="hero-icon"></div>
         </div>
         <dl class="display-metrics">
-          <div><dt>降水</dt><dd id="heroRain"></dd></div>
-          <div><dt>风速</dt><dd id="heroWind"></dd></div>
-          <div><dt>湿度</dt><dd id="heroHumidity"></dd></div>
+          <div><dt title="Precipitation">Precip.</dt><dd id="heroRain"></dd></div>
+          <div><dt title="Highest forecast wind speed at 10 m across models over this 3-hour period">Max Wind</dt><dd id="heroWind"></dd></div>
+          <div><dt>Humidity</dt><dd id="heroHumidity"></dd></div>
         </dl>
       </section>
 
@@ -365,10 +482,10 @@ summary { cursor:pointer }
           <span class="trust-consistent">✓ 足够一致</span><span class="trust-question">? 存疑</span><span class="trust-uncertain">! 十分不确定</span>
         </div>
         <section class="weather-trend" aria-labelledby="trendTitle">
-        <div class="trend-head"><div class="trend-title"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v14h14M5 13c3 0 3-6 6-6 2 0 2 3 4 3l2-4"/></svg><h3 id="trendTitle">雨量与风力</h3></div>
-        <div class="trend-modes" role="group" aria-label="选择折线图内容"><button type="button" data-trend="rain" aria-pressed="false">雨量</button><button type="button" data-trend="wind" aria-pressed="false">风力</button><button type="button" data-trend="both" aria-pressed="true">两者</button></div></div>
+        <div class="trend-head"><div class="trend-title"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v14h14M5 13c3 0 3-6 6-6 2 0 2 3 4 3l2-4"/></svg><h3 id="trendTitle">雨量与风速</h3></div>
+        <div class="trend-modes" role="group" aria-label="选择折线图内容"><button type="button" data-trend="rain" aria-pressed="false">雨量</button><button type="button" data-trend="wind" aria-pressed="false">风速</button><button type="button" data-trend="both" aria-pressed="true">两者</button></div></div>
         <p class="trend-mode-note" id="trendNote"></p>
-        <svg class="trend-graph" id="trendGraph" viewBox="0 0 360 148" role="img" aria-label="当天每 3 小时雨量与风力变化"></svg>
+        <svg class="trend-graph" id="trendGraph" viewBox="0 0 360 148" role="img" aria-label="当天每 3 小时雨量与风速变化"></svg>
         <div class="trend-reading" id="trendReading"></div>
         </section>
       </section>
@@ -386,7 +503,7 @@ summary { cursor:pointer }
       <section class="panel subpanel" aria-labelledby="sourceTitle">
         <div class="section-heading"><h2 id="sourceTitle">数据与来源</h2></div>
         <div id="footer" class="support source-information"></div>
-        <details class="method"><summary>预报如何综合？</summary><p>ECMWF IFS（欧洲）、NOAA GFS（美国）、DWD ICON（德国），通过 Open-Meteo 统一读取。可用模型少于三家时会明确提示。</p><p>每个时段覆盖 3 小时：温度与湿度取均值，降水取各模型的 3 小时累计值再平均，风速取可用模型的时段最大值。天气类型采用模型与小时样本多数判断，平票优先呈现较显著的天气。全天数据从完整逐小时模型预报计算。</p><p>详情标记规则：✓ 需至少3个模型天气类型一致、温差≤2°C、3小时降水差≤2mm、风速差≤3m/s，且数据完整；! 表示少于2个模型、缺少关键数据、天气类型一致率不足2/3、温差&gt;5°C、风速差≥8m/s，或出现明显干湿分歧（一家≥5mm、另一家≤0.2mm）；其余情况为 ?。这是本页设定的一致性规则，不是经校准的预报准确率。</p><p>一致性表示天气类型相同的样本占比，温差表示该时段各模型平均温度的最大差值；均不代表预报准确率。综合结果为本页计算，不是官方预警。时段以所选地区时区显示，今天已经过去的时段也保留作对照。</p><p>数据：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">CC BY 4.0</a>；地点检索：GeoNames。仅供个人非商业使用。</p></details>
+        <details class="method"><summary>预报如何综合？</summary><p>ECMWF IFS（欧洲）、NOAA GFS（美国）、DWD ICON（德国），通过 Open-Meteo 统一读取。可用模型少于三家时会明确提示。</p><p>每个时段覆盖 3 小时：温度与湿度取均值，降水取各模型的 3 小时累计值再平均，风速使用距地 10 米的逐小时预报，取 3 小时内各可用模型的最大值。天气类型采用模型与小时样本多数判断，平票优先呈现较显著的天气。全天雨雪等级按日累计量划分，降雪量以水当量计。</p><p>详情标记规则：✓ 需至少3个模型天气类型一致、温差≤2°C、3小时降水差≤2mm、风速差≤3m/s，且数据完整；! 表示少于2个模型、缺少关键数据、天气类型一致率不足2/3、温差&gt;5°C、风速差≥8m/s，或出现明显干湿分歧（一家≥5mm、另一家≤0.2mm）；其余情况为 ?。这是本页设定的一致性规则，不是经校准的预报准确率。</p><p>一致性表示天气类型相同的样本占比，温差表示该时段各模型平均温度的最大差值；均不代表预报准确率。综合结果为本页计算，不是官方预警。时段以所选地区时区显示，今天已经过去的时段也保留作对照。</p><p>数据：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">CC BY 4.0</a>；地点检索：GeoNames。仅供个人非商业使用。</p></details>
       </section>
     </section>
   </div>
@@ -414,33 +531,214 @@ function type(code){if(!finite(code))return'unknown';if(code>=95)return'storm';i
 const NAMES={sun:'晴',partly:'多云',cloud:'阴',fog:'雾',rain:'雨',snow:'雪',storm:'雷雨',unknown:'暂无数据',wind:'大风'};
 const RANK={unknown:-1,sun:0,partly:1,cloud:2,fog:3,rain:4,snow:5,storm:6};
 function vote(types){const valid=types.filter(t=>t!=='unknown');if(!valid.length)return{kind:'unknown',agreement:0};const counts={};valid.forEach(t=>counts[t]=(counts[t]||0)+1);const kind=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]||RANK[b]-RANK[a])[0];return{kind,agreement:counts[kind]/valid.length}}
-const CLOUD = 'M4 27v-4l5-5h4l6-6h8l5 6h4l5 5v4l-4 4H8Z';
-const LOW_CLOUD = 'M4 23v-4l5-5h4l6-6h8l5 6h4l5 5v4l-4 4H8Z';
-const MOON = 'M34 3l-5 4-1 7 4 5 7 1 5-4-6-1-4-4Z';
-const weatherPaths = {
-  sun:'M20 9h8l5 5v7l-5 5h-8l-5-5v-7Zm4-7v3m0 24v3m14-15h4M6 17h4m24-10 3-3M11 30l3-3M11 4l3 3m20 20 3 3',
-  partly:'M4 27v-4l5-5h4l6-6h8l5 6h4l5 5v4l-4 4H8ZM27 12V9l4-4h6l4 4v6l-3 3h-2M34 0v2m12 10h2m-5-7 2-2',
-  night:'M4 27v-4l5-5h4l6-6h8l5 6h4l5 5v4l-4 4H8ZM27 12l2-5 5-4v7l4 4 7 1-5 5h-2',
-  cloud:CLOUD,
-  rain:LOW_CLOUD+'M15 30l-3 4m14-4-3 4m14-4-3 4',
-  snow:LOW_CLOUD+'M12 31h3m-1.5-1.5v3m9-1.5h3m-1.5-1.5v3m9-1.5h3m-1.5-1.5v3',
-  storm:'M19 26H8l-4-4v-4l5-5h4l6-6h8l5 6h4l5 5v4l-4 4h-7m-5-6-5 8h7l-5 6',
-  fog:'M8 22l-4-4v-4l5-5h4l6-6h8l5 6h4l5 5v4l-4 4ZM11 28h26M17 33h14',
-  wind:'M5 10h25l5-4V4m-25 13h29l4 4v3M5 25h20l4 4v3',
-  clearNight:MOON,
-  unknown:'M14 16h20'
+const SKY_CLOUD='M4 23h3v-5h5v-4h6v-5h11v4h5v4h5v4h3v6h-4v2H8v-2H4Z';
+const PRECIP_CLOUD='M5 15h3v-4h5V8h6V4h11v3h5v4h5v3h3v5h-4v2H9v-2H5Z';
+const MOON='M28 4h-6v3h-4v6h2v4h5v3h8l5-4v-3h-7l-4-4Z';
+const WIND_STRONG=17.2;
+const WIND_NOTICEABLE=10.8;
+
+function precipIntensity(code){
+  if([51,56,61,66,71,77,80,85].includes(code))return 1;
+  if([53,63,73,81].includes(code))return 2;
+  if([55,57,65,67,75,86].includes(code))return 3;
+  return code===82?4:0;
+}
+
+function dominantIntensity(codes,kind){
+  return Math.max(0,...codes.filter(code=>type(code)===kind).map(precipIntensity));
+}
+
+function dailyLevel(amount,thresholds){
+  if(!finite(amount)||amount<.1)return 0;
+  return thresholds.reduce((level,threshold,index)=>amount>=threshold?index+1:level,0);
+}
+
+const WEATHER_TERMS={
+  zh:{
+    names:NAMES,
+    rain:['雨','小雨','中雨','大雨','暴雨','大暴雨','特大暴雨'],
+    snow:['雪','小雪','中雪','大雪','暴雪','大暴雪','特大暴雪'],
+    heavyShowers:'强阵雨',
+    windJoin:'+'
+  },
+  en:{
+    names:{sun:'Sunny',clearNight:'Clear Night',partly:'Partly Cloudy',cloud:'Overcast',fog:'Fog',rain:'Rain',snow:'Snow',storm:'Thunderstorm',unknown:'No Data',wind:'Strong Winds'},
+    rain:['Rain','Light Rain','Moderate Rain','Heavy Rain','Torrential Rain','Very Torrential Rain','Extremely Torrential Rain'],
+    snow:['Snow','Light Snow','Moderate Snow','Heavy Snow','Snowstorm','Heavy Snowstorm','Very Heavy Snowstorm'],
+    heavyShowers:'Heavy Showers',
+    windJoin:' + '
+  }
 };
 
-function icon(kind,hour=null) {
-  const night=hour!==null&&(hour<6||hour>=18);
-  if(night&&kind==='partly')kind='night';
-  if(night&&kind==='sun')kind='clearNight';
-  return '<svg viewBox="0 0 49 36" class="wx-icon" aria-hidden="true"><path d="'+(weatherPaths[kind]||weatherPaths.unknown)+'"/></svg>';
+function isNightHour(hour){
+  return Number.isFinite(hour)&&(hour<6||hour>=18);
+}
+
+function describeWeather(weather,language='zh'){
+  const {kind,intensity=0,wind,hour,intensitySource}=weather;
+  const terms=WEATHER_TERMS[language];
+  if(kind==='unknown')return terms.names.unknown;
+  let label=terms[kind]?.[intensity]??terms.names[kind];
+  if(kind==='sun'&&isNightHour(hour))label=terms.names.clearNight??label;
+  if(kind==='rain'&&intensity===4&&(finite(hour)||intensitySource==='code'))label=terms.heavyShowers;
+  if(wind>=WIND_STRONG){
+    if(kind==='rain'||kind==='snow'||kind==='storm')return terms.names.wind+terms.windJoin+label;
+    return terms.names.wind;
+  }
+  return label;
+}
+
+function pathGroup(cls,path,style=''){
+  return '<g class="'+cls+'"'+(style?' style="'+style+'"':'')+'><path d="'+path+'"/></g>';
+}
+
+function sunArt(){
+  return '<path d="M20 9h8l5 5v7l-5 5h-8l-5-5v-7Z"/>'+
+    pathGroup('fc-sun-ray','M24 2v3m0 24v3m14-15h4M6 17h4m24-10 3-3M11 30l3-3M11 4l3 3m20 20 3 3');
+}
+
+function skyArt(kind,night){
+  if(kind==='sun')return night?'<path d="'+MOON+'"/>':sunArt();
+  if(kind==='cloud'){
+    return '<g transform="translate(7 -5) scale(.86)">'+pathGroup('fc-drift',SKY_CLOUD)+'</g>'+
+      '<path fill="var(--fc-glyph-bg,none)" d="'+SKY_CLOUD+'"/>';
+  }
+  if(kind==='partly'){
+    const sky=night?'<path d="'+MOON+'"/>':sunArt();
+    return '<g transform="translate(16 -2) scale(.68)">'+sky+'</g>'+
+      '<g transform="translate(1 5) scale(.78)">'+
+      '<g class="fc-drift"><path fill="var(--fc-glyph-bg,none)" d="'+SKY_CLOUD+'"/></g></g>';
+  }
+  if(kind==='fog')return '<path d="'+PRECIP_CLOUD+'M8 26h31M13 32h23"/>';
+  return '<path d="M18 18h13"/>';
+}
+
+function windArt(mode){
+  if(mode==='full'){
+    return pathGroup('fc-air','M5 8h28l-3-3m3 3-3 3','--phase:-.13s')+
+      pathGroup('fc-air','M3 18h39l-3-3m3 3-3 3','--phase:-.38s')+
+      pathGroup('fc-air','M9 28h23l-3-3m3 3-3 3','--phase:-.68s');
+  }
+  const top=pathGroup('fc-air','M37 9h9l-2-2m2 2-2 2','--phase:-.20s');
+  return mode==='strong'?top+pathGroup('fc-air','M37 15h8l-2-2m2 2-2 2','--phase:-.59s'):top;
+}
+
+const PARTICLE_COUNTS=[0,2,3,4,6];
+function precipitationArt(kind,level,strongWind){
+  const snow=kind==='snow';
+  const count=PARTICLE_COUNTS[level]+(snow&&level>=3?1:0);
+  const tilt=strongWind?4:1;
+  const cloud=strongWind?'<path transform="translate(0 1) scale(.79 .91)" d="'+PRECIP_CLOUD+'"/>':'<path d="'+PRECIP_CLOUD+'"/>';
+  const marks=Array.from({length:count},(_,i)=>{
+    const x=8+Math.round((33/(count+1))*(i+1));
+    const y=25+(i%2)*2;
+    const fall=snow?3.6-level*.29:1.35-level*.19;
+    const style='--fall:'+fall+'s;--phase:-'+(i*.23+.1)+'s;--push:'+(strongWind?2:0)+'px';
+    if(snow)return pathGroup('fc-flake','M'+(x-1.3)+' '+y+'h2.6M'+x+' '+(y-1.3)+'v2.6',style);
+    return pathGroup('fc-drop','M'+x+' '+(y-1)+'l'+tilt+' '+(2+level),style);
+  });
+  return cloud+marks.join('');
+}
+
+const COMPACT_CLOUD='M7 18.5 4.5 16v-3l2.6-2.7h2.6l3.4-4H18l3.6 4h2.2l2.2 2.6V16l-2.5 2.5Z';
+const COMPACT_COVER='M6 20 3.5 17.6v-2.3l2.4-2.6h2.9l3.2-3.5h4.5l3.4 3.7h2.2l2.2 2.5v2.2L22 20Z';
+const COMPACT_MOON='M19.3 3.4a5 5 0 1 0 5.9 6.1 4.8 4.8 0 0 1-5.9-6.1Z';
+
+function compactPrecipitation(kind,level,strongWind,weakWind){
+  const windy=strongWind||weakWind;
+  const cloud=windy
+    ?'<path d="M6 13.5 3.5 11V8.5L6 6h2.5L11.5 2.7h4.2l3 3.7h1.8l2 2.2V11L20 13.5Z"/>'
+    :'<path d="M6.5 13.5 4 11V8.5L6.5 6h3.3l3.1-3.3h4.5l3.3 3.6h2.8L26 8.6V11l-2.5 2.5Z"/>';
+  const columns=level===1?[14]:level===2?[10,19]:[7.5,14,20.5];
+  let marks;
+  if(kind==='storm'){
+    marks='<path d="m15.4 14.4-3.7 4.3h4.2l-2.3 3.6"/>';
+  }else if(kind==='snow'){
+    marks=columns.map((x,i)=>{
+      const y=i%2?20.7:18.3;
+      return '<path d="M'+(x-1.5)+' '+y+'h3M'+x+' '+(y-1.5)+'v3"/>';
+    }).join('');
+  }else{
+    const tilt=windy?2.9:1;
+    const length=level===4?4.6:level===1?2.8:3.7;
+    marks=columns.map((x,i)=>'<path d="M'+(x-tilt/2)+' '+(i%2?17.8:16.7)+'l'+tilt+' '+length+'"/>').join('');
+  }
+  const streak=windy?'<path d="M23.5 6.2h3m-2.5 4.2h2.5"/>':'';
+  return cloud+marks+streak;
+}
+
+function compactIcon(kind,night,level,strongWind,weakWind){
+  const precipitation=kind==='rain'||kind==='snow'||kind==='storm';
+  let art;
+  if(precipitation){
+    art=compactPrecipitation(kind,level,strongWind,weakWind);
+  }else if((strongWind&&kind!=='unknown')||kind==='wind'){
+    art='<path d="M4 8.5h15l2.5-2.4M4 14.1h19l2.5 2.4M7 19h9"/>';
+  }else if(kind==='partly'){
+    const disc=night?COMPACT_MOON:'M16.5 7V5.6l2-2H22l2.5 2.5v3.2l-1.8 1.8M20.3 1.2v.9M26 4l1-1M26 8h1.1';
+    art='<path d="'+disc+'"/><path fill="var(--fc-glyph-bg,none)" d="'+COMPACT_COVER+'"/>';
+  }else if(kind==='sun'){
+    art=night
+      ?'<path d="M15.7 3.5a8.5 8.5 0 1 0 8.6 11.3A7.3 7.3 0 0 1 15.7 3.5Z"/>'
+      :'<path d="M11 7h6l3 3v4l-3 3h-6l-3-3v-4ZM14 2.3v2m0 15.3v2m7.8-9.6h2m-19.6 0h2m14.2-6.3 1.5-1.5M6.1 19.9l1.5-1.5m0-12.7L6.1 4.2m14.3 14.2 1.5 1.5"/>';
+  }else if(kind==='cloud'){
+    art='<path d="'+COMPACT_CLOUD+'"/>';
+  }else if(kind==='fog'){
+    art='<path d="M7 11h3.3l2.2-2.9h4l2 2.9H22M6 15.6h17M10 19.5h9"/>';
+  }else{
+    art='<path d="M10 12h8"/>';
+  }
+  return '<svg viewBox="0 0 28 24" class="wx-icon wx-icon--compact" aria-hidden="true">'+art+'</svg>';
+}
+
+function icon(weather,{animated=false}={}){
+  const {kind,hour,intensity=0,wind=0}=weather;
+  const night=isNightHour(hour);
+  const strongWind=wind>=WIND_STRONG;
+  const weakWind=!strongWind&&wind>=WIND_NOTICEABLE;
+  const precipitation=kind==='rain'||kind==='snow'||kind==='storm';
+  const level=Math.min(4,intensity||2);
+  if(!animated)return compactIcon(kind,night,level,strongWind,weakWind);
+  let art;
+  if((kind==='wind'||strongWind)&&!precipitation&&kind!=='unknown'){
+    art=windArt('full');
+  }else if(precipitation){
+    art=precipitationArt(kind,level,strongWind||weakWind);
+    if(strongWind||weakWind)art+=windArt(strongWind?'strong':'weak');
+    if(kind==='storm')art+='<path d="M24 15l-4 7h6l-4 6"/>';
+  }else{
+    art=skyArt(kind,night);
+    if(weakWind&&kind!=='unknown')art='<g transform="scale(.79 .94)">'+art+'</g>'+windArt('weak');
+  }
+  const distress=strongWind||level===4&&precipitation;
+  const graphic=distress
+    ?'<defs><clipPath id="fc-tear"><rect width="49" height="2" y="16"/></clipPath></defs>'+
+      '<g id="fc-active-glyph">'+art+'</g><use href="#fc-active-glyph" clip-path="url(#fc-tear)" class="fc-ghost"/>'
+    :art;
+  return '<svg viewBox="0 0 49 36" class="wx-icon fc-weather-art fc-animated" aria-hidden="true">'+graphic+'</svg>';
+}
+
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function stopWeatherBoot(){
+  $('weatherDisplay').classList.remove('is-booting');
+  $('fcBoot').hidden=true;
+}
+
+function playWeatherBoot(){
+  if(reducedMotion.matches||!forecastData||$('weatherDisplay').classList.contains('is-booting'))return;
+  $('fcBoot').hidden=false;
+  $('weatherDisplay').classList.add('is-booting');
+}
+
+function stopForecastEntrance(){
+  $('screen-forecast').classList.remove('forecast-entering');
 }
 
 let activeView='weather', homeSlotIndex=0, cityOpen=false;
 
-function switchView(view,focus=false) {
+function switchView(view,focus=false,boot=false) {
+  const enteringWeather=view==='weather'&&(activeView!=='weather'||boot);
+  const enteringForecast=view==='forecast'&&activeView!=='forecast';
   activeView=view;
   document.querySelectorAll('[data-view]').forEach(button=>{
     const current=button.dataset.view===view;
@@ -448,7 +746,12 @@ function switchView(view,focus=false) {
     if(current)button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
   });
-  if(view==='forecast')slideToSlot(selectedSlot);
+  if(enteringWeather)playWeatherBoot();
+  else if(view!=='weather')stopWeatherBoot();
+  if(view==='forecast'){
+    slideToSlot(selectedSlot);
+    if(enteringForecast&&!reducedMotion.matches)$('screen-forecast').classList.add('forecast-entering');
+  }else stopForecastEntrance();
   if(focus){
     const heading=$('screen-'+view).querySelector('h1');
     heading.tabIndex=-1;
@@ -465,12 +768,15 @@ function showCity(open) {
   $('refresh').hidden=open;
   $('change').setAttribute('aria-expanded',String(open));
   if(open){
+    stopWeatherBoot();
+    stopForecastEntrance();
     $('city').focus();
   }else{
     searchGeneration++;
     searchAbort?.abort();
     $('searchBtn').disabled=false;
     if(activeView==='forecast')slideToSlot(selectedSlot);
+    else if(activeView==='weather')playWeatherBoot();
     $('change').focus({preventScroll:true});
   }
   window.scrollTo(0,0);
@@ -491,7 +797,7 @@ function renderForecastFrame() {
   const date=forecastData.days[0].date;
   $('headerDate').textContent=date.slice(5).replace('-','月')+'日';
   $('headerDate').dateTime=date;
-  $('sourceTag').textContent=forecastData.demo?'演示数据':'3 小时预报';
+  $('sourceTag').textContent=forecastData.demo?'Demo':'3h Forecast';
   $('daysLabel').textContent=forecastData.days.length+' 天';
   reflectDayCount();
   homeSlotIndex=selectedSlot;
@@ -503,7 +809,7 @@ function renderForecastFrame() {
   $('footer').textContent=(forecastData.demo?'演示数据':'获取时间 '+new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short',timeZone:forecastData.timezone}).format(forecastData.updated)+' · '+forecastData.timezone)+'\n'+forecastData.models.join(' / ')+'\n预报 Open-Meteo · 城市 GeoNames';
   renderDays();
   renderHourlyDetails();
-  switchView(activeView);
+  switchView(activeView,false,true);
 }
 
 function spatialDateLabel(day,index){
@@ -516,12 +822,12 @@ function tempText(temperature) {
   return finite(temperature)?n(temperature)+'°':'—';
 }
 
-function reading(label,kind,value,hour=null) {
+function reading(label,weather,value) {
   const row=element('button','reading');
   row.type='button';
   const pic=element('span','reading-icon');
-  pic.innerHTML=icon(kind,hour);
-  row.append(element('span','when',label),pic,element('span','reading-description',NAMES[kind]),element('span','range',value));
+  pic.innerHTML=icon(weather);
+  row.append(element('span','when',label),pic,element('span','reading-description',describeWeather(weather)),element('span','range',value));
   return row;
 }
 
@@ -533,7 +839,7 @@ function chooseSlot(dayIndex,slotIndex) {
 }
 
 function dayReading(day,index,onSelect) {
-  const row=reading(spatialDateLabel(day,index),day.kind,tempText(day.high)+' / '+tempText(day.low));
+  const row=reading(spatialDateLabel(day,index),day,tempText(day.high)+' / '+tempText(day.low));
   row.addEventListener('click',()=>onSelect(index));
   return row;
 }
@@ -558,10 +864,10 @@ function renderCurrentWeather() {
   const today=forecastData.days[0],slot=today.slots[homeSlotIndex];
   $('heroTemp').replaceChildren(document.createTextNode(n(slot.temp)));
   if(finite(slot.temp))$('heroTemp').append(element('small','','°'));
-  $('heroTemp').setAttribute('aria-label',withUnit(slot.temp,' 摄氏度'));
-  $('heroCondition').textContent=NAMES[slot.kind];
+  $('heroTemp').setAttribute('aria-label',finite(slot.temp)?n(slot.temp)+' degrees Celsius':'Temperature unavailable');
+  $('heroCondition').textContent=describeWeather(slot,'en');
   $('heroRange').textContent=tempText(today.high)+' / '+tempText(today.low);
-  $('heroIcon').innerHTML=icon(slot.kind,slot.hour);
+  $('heroIcon').innerHTML=icon(slot,{animated:true});
   $('heroRain').textContent=withUnit(slot.rain,' mm',slot.rain===0?0:1);
   $('heroWind').textContent=withUnit(slot.wind,' m/s',1);
   $('heroHumidity').textContent=withUnit(slot.humidity,'%');
@@ -572,7 +878,7 @@ function renderCurrentWeather() {
     const hour=forecastData.days[dayIndex]?.slots[slotIndex];
     if(!hour)break;
     const label=i===0?'现在':hour.start;
-    const row=reading(label,hour.kind,tempText(hour.temp),hour.hour);
+    const row=reading(label,hour,tempText(hour.temp));
     row.classList.toggle('is-selected',i===0);
     row.addEventListener('click',()=>{
       chooseSlot(dayIndex,slotIndex);
@@ -593,7 +899,22 @@ function reflectDayCount(){
 }
 
 function bindInterface(){
-  $('nav').querySelector('.nav-weather').innerHTML=icon('partly');
+  $('nav').querySelector('.nav-weather').innerHTML=icon({kind:'partly'});
+  $('fcBoot').addEventListener('animationend',event=>{
+    if(event.target===$('fcBoot')&&event.animationName==='fc-boot')stopWeatherBoot();
+  });
+  $('screen-forecast').addEventListener('animationend',event=>{
+    if(event.target===$('trendGraph')&&event.animationName==='forecast-content-in')stopForecastEntrance();
+  });
+  $('screen-forecast').addEventListener('focusin',event=>{
+    if(event.target!==$('forecastTitle'))stopForecastEntrance();
+  });
+  reducedMotion.addEventListener?.('change',event=>{
+    if(event.matches){
+      stopWeatherBoot();
+      stopForecastEntrance();
+    }
+  });
   document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>switchView(button.dataset.view,true)));
   $('change').addEventListener('click',()=>showCity(!cityOpen));
   $('closeCity').addEventListener('click',()=>showCity(false));
@@ -620,17 +941,113 @@ function updateChosen(){const e=$('chosen');e.replaceChildren(document.createTex
 async function fetchJSON(url,{signal,timeout=16000}={}){const c=new AbortController();let timedOut=false;const abort=()=>c.abort();if(signal?.aborted)c.abort();else signal?.addEventListener('abort',abort,{once:true});const timer=setTimeout(()=>{timedOut=true;c.abort()},timeout);try{const response=await fetch(url,{signal:c.signal});if(!response.ok){const error=Error('天气服务返回 HTTP '+response.status);error.status=response.status;throw error}const data=await response.json();if(data.error){const error=Error(data.reason||'数据服务报错');error.status=400;throw error}return data}catch(error){if(timedOut){const e=Error('请求超时（'+Math.round(timeout/1000)+'秒）');e.code='TIMEOUT';throw e}if(signal?.aborted){const e=Error('已取消观测');e.code='CANCELLED';throw e}if(error instanceof TypeError||error.name==='TypeError'){const e=Error('浏览器未能连接天气接口：可能是网络不可达，或当前预览环境限制联网');e.code='NETWORK';throw e}throw error}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}}
 
 async function searchCity(e){e?.preventDefault();const query=$('city').value.trim();if(query.length<2){$('searchMsg').textContent='请输入至少两个字符的城市名。';return}const generation=++searchGeneration;searchAbort?.abort();searchAbort=new AbortController();$('searchBtn').disabled=true;$('searchMsg').textContent='正在搜索城市…';$('results').replaceChildren();try{const url=new URL('https://geocoding-api.open-meteo.com/v1/search');url.search=new URLSearchParams({name:query,count:'7',language:'zh',format:'json'});const data=await fetchJSON(url,{signal:searchAbort.signal});if(generation!==searchGeneration)return;const results=data.results||[];$('searchMsg').textContent=results.length?'请选择具体地区，避免同名城市混淆。':'没有找到该地区。可尝试英文城市名，或直接输入经纬度。';for(const place of results){const b=element('button','result',place.name);b.append(element('small','',[place.admin1,place.country].filter(Boolean).join(' · ')+'  '+place.latitude.toFixed(2)+'°, '+place.longitude.toFixed(2)+'°'));b.addEventListener('click',()=>{locationChoice=place;updateChosen();$('results').replaceChildren();$('searchMsg').textContent='已选择地区，可以立即获取预报。'});$('results').append(b)}}catch(error){if(generation===searchGeneration)$('searchMsg').textContent='地区搜索暂不可用。可用下方常用城市或经纬度，稍后重试。'}finally{if(generation===searchGeneration)$('searchBtn').disabled=false}}
-function normalize(raw,model){const h=raw.hourly;if(!h?.time?.length)throw Error('模型暂无逐小时数据');const get=k=>h[k+'_'+model.id]||h[k]||[];const arrays={temp:get('temperature_2m'),rain:get('precipitation'),code:get('weather_code'),wind:get('wind_speed_10m'),humidity:get('relative_humidity_2m')};if(!arrays.temp.some(finite))throw Error('模型暂无有效温度数据');return{...model,timezone:raw.timezone,utcOffset:raw.utc_offset_seconds,points:h.time.map((time,i)=>({time,temp:arrays.temp[i],rain:arrays.rain[i],code:arrays.code[i],wind:arrays.wind[i],humidity:arrays.humidity[i]}))}}
+function normalize(raw,model){
+ const hourly=raw.hourly;
+ if(!hourly?.time?.length)throw Error('模型暂无逐小时数据');
+ const values=(period,key)=>period?.[key+'_'+model.id]||period?.[key]||[];
+ const temp=values(hourly,'temperature_2m');
+ if(!temp.some(finite))throw Error('模型暂无有效温度数据');
+ const rain=values(hourly,'precipitation');
+ const code=values(hourly,'weather_code');
+ const wind=values(hourly,'wind_speed_10m');
+ const humidity=values(hourly,'relative_humidity_2m');
+ const days=raw.daily;
+ const dailyRain=values(days,'rain_sum'),showers=values(days,'showers_sum'),snowfall=values(days,'snowfall_sum');
+ const daily=new Map(days?.time?.map((date,i)=>[date,{
+  rain:finite(dailyRain[i])&&finite(showers[i])?dailyRain[i]+showers[i]:null,
+  // The API returns modeled snowfall in cm; 7 cm is 10 mm water equivalent.
+  snow:finite(snowfall[i])?snowfall[i]*(10/7):null
+ }]));
+ return {...model,timezone:raw.timezone,utcOffset:raw.utc_offset_seconds,daily,
+  points:hourly.time.map((time,i)=>({time,temp:temp[i],rain:rain[i],code:code[i],wind:wind[i],humidity:humidity[i]}))
+ };
+}
 let forecastAbort=null,lastFailureDetails=[];
-function forecastURL(place,model,dayCount){const url=new URL('https://api.open-meteo.com/v1/forecast');url.search=new URLSearchParams({latitude:String(place.latitude),longitude:String(place.longitude),hourly:'temperature_2m,precipitation,weather_code,wind_speed_10m,relative_humidity_2m',models:model.id,forecast_days:String(dayCount),timezone:'auto',wind_speed_unit:'ms'});return url}
+function forecastURL(place,model,dayCount){const url=new URL('https://api.open-meteo.com/v1/forecast');url.search=new URLSearchParams({latitude:String(place.latitude),longitude:String(place.longitude),hourly:'temperature_2m,precipitation,weather_code,wind_speed_10m,relative_humidity_2m',daily:'rain_sum,showers_sum,snowfall_sum',models:model.id,forecast_days:String(dayCount),timezone:'auto',wind_speed_unit:'ms'});return url}
 async function retrieveModel(place,model,dayCount){const url=forecastURL(place,model,dayCount);try{return normalize(await fetchJSON(url,{timeout:30000,signal:forecastAbort?.signal}),model)}catch(error){if(error.code==='CANCELLED'||(error.status&&error.status<500&&error.status!==429))throw error;return normalize(await fetchJSON(url,{timeout:15000,signal:forecastAbort?.signal}),model)}}
 function showNetworkHelp(){const box=$('networkHelp');box.hidden=false;$('failures').replaceChildren();lastFailureDetails.forEach(text=>$('failures').append(element('div','',text)));$('testAPI').href=String(forecastURL(locationChoice,MODELS[0],days))}
 
-function aggregate(models,dayCount){const times=[...new Set(models.flatMap(m=>m.points.map(p=>p.time)))].sort(),dates=[...new Set(times.map(t=>t.slice(0,10)))].slice(0,dayCount);return dates.map(date=>{const source=models.map(m=>({...m,day:m.points.filter(p=>p.time.startsWith(date))}));const hourly=[];for(let hour=0;hour<24;hour+=3){const start=String(hour).padStart(2,'0')+':00',end=String(hour+3).padStart(2,'0')+':00';const perModel=source.map(m=>{const pts=m.day.filter(p=>{const h=Number(p.time.slice(11,13));return h>=hour&&h<hour+3});if(!pts.some(p=>finite(p.temp)))return null;const v=vote(pts.map(p=>type(p.code)));return{id:m.id,name:m.name,temp:avg(pts.map(p=>p.temp)),rain:sum(pts.map(p=>p.rain)),wind:max(pts.map(p=>p.wind)),humidity:avg(pts.map(p=>p.humidity)),kind:v.kind,samples:pts.map(p=>type(p.code)),hours:pts.filter(p=>finite(p.temp)).length}}).filter(Boolean);const v=vote(perModel.flatMap(m=>m.samples));const ts=perModel.map(m=>m.temp).filter(finite);hourly.push({date,hour,start,end,...v,temp:avg(ts),rain:avg(perModel.map(m=>m.rain)),wind:max(perModel.map(m=>m.wind)),humidity:avg(perModel.map(m=>m.humidity)),spread:ts.length>1?Math.max(...ts)-Math.min(...ts):null,models:perModel,partial:perModel.some(m=>m.hours<3)})}const all=source.flatMap(m=>m.day);const v=vote(all.map(p=>type(p.code)));const meanHours=Array.from({length:24},(_,h)=>avg(all.filter(p=>Number(p.time.slice(11,13))===h).map(p=>p.temp)));return{date,...v,slots:hourly,low:min(meanHours),high:max(meanHours),rain:avg(source.map(m=>sum(m.day.map(p=>p.rain)))),wind:max(all.map(p=>p.wind)),validModels:source.filter(m=>m.day.some(p=>finite(p.temp))).length}})}
+function dailyWeather(kind,codes,source,date){
+ const amounts=source.map(model=>model.daily?.get(date));
+ const rainAmount=avg(amounts.map(amount=>amount?.rain));
+ const snowAmount=avg(amounts.map(amount=>amount?.snow));
+ const rain=dailyLevel(rainAmount,[.1,10,25,50,100,250]);
+ const snow=dailyLevel(snowAmount,[.1,2.5,5,10,20,30]);
+ if(kind==='storm')return {kind,intensity:0};
+ if(snow&&(kind==='snow'||!rain))return {kind:'snow',intensity:snow};
+ if(rain)return {kind:'rain',intensity:rain};
+ if(kind==='rain'&&finite(rainAmount)||kind==='snow'&&finite(snowAmount))return {kind,intensity:0};
+ return {kind,intensity:dominantIntensity(codes,kind),intensitySource:'code'};
+}
+
+function aggregate(models,dayCount){
+ const times=[...new Set(models.flatMap(model=>model.points.map(point=>point.time)))].sort();
+ const dates=[...new Set(times.map(time=>time.slice(0,10)))].slice(0,dayCount);
+ return dates.map(date=>{
+  const source=models.map(model=>({...model,day:model.points.filter(point=>point.time.startsWith(date))}));
+  const slots=[];
+  for(let hour=0;hour<24;hour+=3){
+   const start=String(hour).padStart(2,'0')+':00',end=String(hour+3).padStart(2,'0')+':00';
+   const perModel=source.map(model=>{
+    const points=model.day.filter(point=>{
+     const pointHour=Number(point.time.slice(11,13));
+     return pointHour>=hour&&pointHour<hour+3;
+    });
+    if(!points.some(point=>finite(point.temp)))return null;
+    const codes=points.map(point=>point.code),weather=vote(codes.map(type));
+    return {id:model.id,name:model.name,temp:avg(points.map(point=>point.temp)),
+     rain:sum(points.map(point=>point.rain)),wind:max(points.map(point=>point.wind)),
+     humidity:avg(points.map(point=>point.humidity)),kind:weather.kind,codes,
+     hours:points.filter(point=>finite(point.temp)).length};
+   }).filter(Boolean);
+   const codes=perModel.flatMap(model=>model.codes);
+   const weather=vote(codes.map(type));
+   const temperatures=perModel.map(model=>model.temp).filter(finite);
+   slots.push({date,hour,start,end,...weather,intensity:dominantIntensity(codes,weather.kind),
+    temp:avg(temperatures),rain:avg(perModel.map(model=>model.rain)),wind:max(perModel.map(model=>model.wind)),
+    humidity:avg(perModel.map(model=>model.humidity)),
+    spread:temperatures.length>1?Math.max(...temperatures)-Math.min(...temperatures):null,
+    models:perModel,partial:perModel.some(model=>model.hours<3)});
+  }
+  const all=source.flatMap(model=>model.day),codes=all.map(point=>point.code);
+  const weather=vote(codes.map(type));
+  const meanHours=Array.from({length:24},(_,hour)=>avg(all
+    .filter(point=>Number(point.time.slice(11,13))===hour).map(point=>point.temp)));
+  return {date,...weather,...dailyWeather(weather.kind,codes,source,date),slots,
+   low:min(meanHours),high:max(meanHours),rain:avg(source.map(model=>sum(model.day.map(point=>point.rain)))),
+   wind:max(all.map(point=>point.wind)),validModels:source.filter(model=>model.day.some(point=>finite(point.temp))).length};
+ });
+}
 async function loadWeather(){if(busy)return;busy=true;forecastAbort=new AbortController();lastFailureDetails=[];$('networkHelp').hidden=true;const generation=++loadGeneration;const place={...locationChoice},dayCount=days;$('loading').hidden=false;$('entryError').hidden=true;$('app').inert=true;let succeeded=false;try{const results=await Promise.allSettled(MODELS.map(m=>retrieveModel(place,m,dayCount)));if(generation!==loadGeneration)return;if(forecastAbort.signal.aborted){const e=Error('已取消观测');e.code='CANCELLED';throw e}const models=results.filter(r=>r.status==='fulfilled').map(r=>r.value);lastFailureDetails=results.flatMap((r,i)=>r.status==='rejected'?[MODELS[i].name+'：'+(r.reason?.message||'未知错误')]:[]);if(!models.length){if(forecastAbort.signal.aborted){const e=Error('已取消观测');e.code='CANCELLED';throw e}throw Error('实时天气连接失败，已自动重试。下方列出了具体原因与连接测试入口。')}const data=aggregate(models,dayCount);if(!data.length||!data.some(d=>d.slots.some(s=>finite(s.temp))))throw Error('当前地区暂无有效预报，请更换地区重试。');forecastData={days:data,models:models.map(m=>m.name),timezone:models[0].timezone||place.timezone||'UTC',place,demo:false,updated:new Date(),requestedDays:dayCount};selectedDay=0;selectedSlot=nearestSlot(forecastData.timezone);showForecast();succeeded=true}catch(error){if(error.code==='CANCELLED')return;showNetworkHelp();$('entryError').textContent=error.message||'观测失败，请稍后重试。';$('entryError').hidden=false;if(forecastData){$('banner').textContent='本次更新失败，当前仍显示此前 '+(forecastData.demo?'演示':'观测')+'数据。点城市名称查看诊断或重试。';$('banner').hidden=false}else{$('forecast').hidden=true;$('entry').hidden=false}}finally{busy=false;$('loading').hidden=true;$('app').inert=false;if(succeeded)$('refresh').focus({preventScroll:true})}}
 function nearestSlot(timezone){try{return Math.min(7,Math.floor(Number(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:timezone}).format(new Date()))/3))}catch{return 0}}
 function localToday(timezone){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return['year','month','day'].map(t=>parts.find(p=>p.type===t).value).join('-')}
-function createDemo(){const timezone=locationChoice.timezone||'Asia/Shanghai',today=localToday(timezone),base=new Date(today+'T00:00:00Z');const codes=[0,2,61,3,71];const models=MODELS.map((m,mi)=>({...m,timezone,points:Array.from({length:days*24},(_,i)=>{const d=new Date(base.getTime()+i*3600000),date=d.toISOString().slice(0,13)+':00',day=Math.floor(i/24),h=i%24;return{time:date,temp:18+Math.sin((h-7)/24*Math.PI*2)*5-day*.6+mi*.7,rain:day===2?(h>=9&&h<=18?(.5+mi*.2):0):day===4?.3:0,code:day===0?(h>7&&h<18?0:1):codes[day%5],wind:2+(h%6)*.5+(day===3?8:0)+mi*.4,humidity:55+day*5+mi*3}})}));forecastData={days:aggregate(models,days),models:MODELS.map(m=>m.name),timezone,place:{...locationChoice},demo:true,updated:new Date(),requestedDays:days};selectedDay=0;selectedSlot=4;showForecast()}
+function createDemo(){
+ const timezone=locationChoice.timezone||'Asia/Shanghai';
+ const base=new Date(localToday(timezone)+'T00:00:00Z');
+ const codes=[0,2,61,3,71];
+ const windBaseline=[2.3,2.0,2.8,5.0,3.1];
+ const models=MODELS.map((m,mi)=>({
+  ...m,timezone,
+  points:Array.from({length:days*24},(_,i)=>{
+   const time=new Date(base.getTime()+i*3600000).toISOString().slice(0,13)+':00';
+   const day=Math.floor(i/24),h=i%24;
+   const dailyBreeze=Math.cos((h-13-day)/24*2*Math.PI);
+   const variation=Math.sin((h+day*2+mi)/10*2*Math.PI);
+   return{
+    time,
+    temp:18+Math.sin((h-7)/24*Math.PI*2)*5-day*.6+mi*.7,
+    rain:day===2?(h>=9&&h<=18?(.5+mi*.2):0):day===4?.3:0,
+    code:day===0?(h>7&&h<18?0:1):codes[day%5],
+    wind:windBaseline[day]+1.05*dailyBreeze+.35*variation+mi*.18,
+    humidity:55+day*5+mi*3
+   };
+  })
+ }));
+ forecastData={days:aggregate(models,days),models:MODELS.map(m=>m.name),timezone,place:{...locationChoice},demo:true,updated:new Date(),requestedDays:days};
+ selectedDay=0;
+ selectedSlot=4;
+ showForecast();
+}
 function showForecast(){renderForecastFrame();renderCurrentWeather()}
 function assessTrust(slot,isDemo=false){
  const models=slot.models||[],count=models.length;
@@ -655,7 +1072,7 @@ let trendMode='both',detailScrollFrame=null;
 const SVG_NS='http://www.w3.org/2000/svg';
 const SERIES={
  rain:{name:'雨量',unit:'mm',key:'rain'},
- wind:{name:'风力',unit:'m/s',key:'wind'}
+ wind:{name:'最大风速',unit:'m/s',key:'wind'}
 };
 function svgNode(name,attrs,text){
  const node=document.createElementNS(SVG_NS,name);
@@ -690,9 +1107,15 @@ function renderTrend(slots){
  const left=39,right=321,top=23,bottom=117,stepX=(right-left)/Math.max(1,slots.length-1);
  const x=i=>left+i*stepX;
  const enabled=series.some(({key})=>slots.some(s=>finite(s[key])));
- $('trendNote').textContent=trendMode==='both'?'雨量：3 小时累计（左轴） · 风速：时段最大值（右轴）':trendMode==='rain'?'各时段 3 小时累计降水':'各时段最大风速';
+ const windNote='10 米风速取 3 小时内各模型最大值';
+ const notes={
+  both:'雨量（左轴）为 3 小时累计 · 风速（右轴）取各模型时段最大值',
+  rain:'各时段 3 小时累计降水',
+  wind:windNote
+ };
+ $('trendNote').textContent=(forecastData.demo&&trendMode!=='rain'?'演示数据 · ':'')+notes[trendMode];
  svg.replaceChildren();
- svg.setAttribute('aria-label',(trendMode==='both'?'雨量与风力':series[0].name)+'变化趋势 · 每 3 小时一个数据点');
+ svg.setAttribute('aria-label',(trendMode==='both'?'雨量与风速':series[0].name)+'变化趋势 · 每 3 小时一个数据点');
  if(enabled){
   const bandL=Math.max(left,x(selectedSlot)-stepX/2),bandR=Math.min(right,x(selectedSlot)+stepX/2);
   svg.append(svgNode('rect',{class:'selection-band',x:bandL,y:top,width:bandR-bandL,height:bottom-top,rx:3}));
@@ -778,14 +1201,14 @@ function renderHourlyDetails(){
   time.append(element('small','','至 '+s.end));
   head.append(time,element('div','hour-temp',tempText(s.temp)));
   const condition=element('div','hour-weather'),pic=element('span'),info=element('div');
-  pic.innerHTML=icon(s.kind,s.hour);
+  pic.innerHTML=icon(s);
   const trust=trustBadge(s),title=element('div','weather-title');
-  title.append(element('strong','',NAMES[s.kind]),trust.button);
-  info.append(title,element('small','','降水 '+withUnit(s.rain,' mm',1)+' · 风 '+withUnit(s.wind,' m/s',1)),element('small','','湿度 '+withUnit(s.humidity,'%')+' · '+s.models.length+' 个模型'));
+  title.append(element('strong','',describeWeather(s)),trust.button);
+  info.append(title,element('small','','降水 '+withUnit(s.rain,' mm',1)+' · 最大风速 '+withUnit(s.wind,' m/s',1)),element('small','','湿度 '+withUnit(s.humidity,'%')+' · '+s.models.length+' 个模型'));
   condition.append(pic,info);
   const detail=element('details','model-details');
   detail.append(element('summary','','查看模型分歧'));
-  s.models.forEach(m=>detail.append(element('div','',m.name+'：'+NAMES[m.kind]+' '+n(m.temp,1)+'° · '+n(m.rain,1)+' mm')));
+  s.models.forEach(m=>detail.append(element('div','',m.name+'：'+NAMES[m.kind]+' '+n(m.temp,1)+'° · '+n(m.rain,1)+' mm · 风速峰值 '+withUnit(m.wind,' m/s',1))));
   if(!s.models.length)detail.append(element('div','','暂无可用模型'));
   row.append(head,condition,trust.note,detail);
   list.append(row);
